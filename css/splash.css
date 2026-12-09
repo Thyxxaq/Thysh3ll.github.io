@@ -1,0 +1,103 @@
+#intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  background: #0b0f14;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+#intro-splash .intro-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.12);
+  animation: introZoom 20s ease-out forwards;
+  will-change: transform;
+}
+
+#intro-splash .intro-mask {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(10, 15, 22, 0.1) 0%, rgba(10, 15, 22, 0.45) 62%, rgba(8, 12, 18, 0.82) 100%);
+}
+
+#intro-splash .intro-inner {
+  position: relative;
+  z-index: 1;
+  padding: 0 24px;
+  text-align: center;
+}
+
+#intro-splash .intro-title {
+  margin: 0;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: clamp(24px, 4.4vw, 54px);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0.62em;
+  text-indent: 0.62em;
+  color: #f4efe6;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.6s ease, transform 1.6s ease, letter-spacing 2.6s ease;
+}
+
+#intro-splash .intro-hint {
+  margin: 28px 0 0;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  font-size: 13px;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: rgba(244, 239, 230, 0.7);
+  animation: introPulse 2.6s ease-in-out infinite;
+  transition: opacity 0.5s ease;
+}
+
+#intro-splash.intro-started .intro-title {
+  opacity: 1;
+  transform: translateY(0);
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+}
+
+#intro-splash.intro-started .intro-hint {
+  opacity: 0;
+}
+
+#intro-splash.intro-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body.intro-lock {
+  overflow: hidden;
+}
+
+@keyframes introZoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1.02); }
+}
+
+@keyframes introPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.95; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #intro-splash .intro-bg,
+  #intro-splash .intro-hint {
+    animation: none;
+  }
+  #intro-splash .intro-title {
+    transition: opacity 0.4s ease;
+  }
+}
